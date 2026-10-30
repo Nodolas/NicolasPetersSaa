@@ -667,6 +667,17 @@
             .card, .q-panel { transition: none !important; }
             #loader { display: none; }
         }
+        /* =========================================================
+           LIQUID-METAL EDGES
+           JS adds .lm to every button once the shader is running; without WebGL2 the normal borders stay
+           ========================================================= */
+        :where(.lm) { position: relative; }
+        .lm { border-color: transparent !important; }
+        .lm-ring { position: absolute; inset: calc(var(--lm-bw, 0px) * -1); border-radius: inherit; padding: 2px; pointer-events: none;
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+        .lm-ring canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: inherit; }
+        .lm-src { position: fixed; left: 0; top: 0; width: 260px; height: 80px; opacity: 0; pointer-events: none; z-index: -1; }
     </style>
     <noscript><style>.fade, #story .manifesto .wd { opacity: 1 !important; transform: none !important; } #loader { display: none; } .deck { aspect-ratio: auto; display: grid; gap: 16px; } .card { position: relative; transform: none; min-height: 380px; } .deck-nav { display: none; }</style></noscript>
 </head>
@@ -1434,6 +1445,93 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbo
 
 ScrollTrigger.sort();
 window.addEventListener('load', () => ScrollTrigger.refresh());
+</script>
+<script type="module">
+// =========================================================
+// LIQUID-METAL EDGES: one shared WebGL shader (Paper Shaders), copied into a 2px ring on every button
+// =========================================================
+import { ShaderMount, liquidMetalFragmentShader } from 'https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.82/+esm';
+
+const LM_BUTTONS = '.nav-cta, .hero-meta .cta, .pill, .btn, .deck-nav button, .lightbox-close, .cs-toggle, .cm-close, .cm-link, .cm-nav button';
+const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IDLE = still ? 0 : 0.6, HOVER = 1, BURST = 2.4;
+
+let mount = null;
+const host = document.createElement('div');
+host.className = 'lm-src';
+host.setAttribute('aria-hidden', 'true');
+document.body.appendChild(host);
+try {
+    mount = new ShaderMount(host, liquidMetalFragmentShader, {
+        u_colorBack: [0, 0, 0, 0], u_colorTint: [1, 1, 1, 0], u_isImage: false, u_shape: 1,
+        u_repetition: 4, u_softness: 0.5, u_shiftRed: 0.3, u_shiftBlue: 0.3, u_distortion: 0, u_contour: 0, u_angle: 45,
+        u_fit: 1, u_scale: 8, u_rotation: 0, u_offsetX: 0.1, u_offsetY: -0.1, u_originX: 0.5, u_originY: 0.5, u_worldWidth: 0, u_worldHeight: 0,
+    }, { preserveDrawingBuffer: true }, IDLE);
+} catch (err) {
+    host.remove();   // no WebGL2: buttons keep their normal borders
+}
+
+if (mount) {
+    const src = mount.canvasElement;
+    const rings = new Map(), visible = new Set();
+    const dpr = () => Math.min(window.devicePixelRatio || 1, 2);
+
+    // copy the centre of the shared shader into a ring, cropped to the ring's aspect ratio
+    const draw = r => {
+        const { cv, ctx } = r, sw = src.width, sh = src.height;
+        if (!cv.width || !cv.height || !sw || !sh) return;
+        const a = cv.width / cv.height;
+        const cw = a < sw / sh ? sh * a : sw, ch = a < sw / sh ? sh : sw / a;
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(src, (sw - cw) / 2, (sh - ch) / 2, cw, ch, 0, 0, cv.width, cv.height);
+    };
+
+    let raf = 0, speed = IDLE, hovered = null, burstTimer = 0;
+    const loop = () => { visible.forEach(el => draw(rings.get(el))); raf = visible.size ? requestAnimationFrame(loop) : 0; };
+    const wake = () => {
+        mount.setSpeed(visible.size ? speed : 0);
+        if (still) { requestAnimationFrame(() => visible.forEach(el => draw(rings.get(el)))); return; }
+        if (visible.size && !raf) raf = requestAnimationFrame(loop);
+    };
+
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
+        wake();
+    });
+    const ro = new ResizeObserver(entries => {
+        entries.forEach(e => {
+            const r = rings.get(e.target.parentElement), box = e.borderBoxSize?.[0];
+            const w = box ? box.inlineSize : e.contentRect.width, h = box ? box.blockSize : e.contentRect.height;
+            r.cv.width = Math.round(w * dpr());
+            r.cv.height = Math.round(h * dpr());
+            draw(r);
+        });
+    });
+
+    const setSpeed = v => { speed = v; if (visible.size) mount.setSpeed(v); };
+
+    document.querySelectorAll(LM_BUTTONS).forEach(el => {
+        el.style.setProperty('--lm-bw', getComputedStyle(el).borderTopWidth);
+        const ring = document.createElement('span');
+        ring.className = 'lm-ring';
+        ring.setAttribute('aria-hidden', 'true');
+        const cv = document.createElement('canvas');
+        ring.appendChild(cv);
+        el.prepend(ring);
+        el.classList.add('lm');
+        rings.set(el, { cv, ctx: cv.getContext('2d') });
+        io.observe(el);
+        ro.observe(ring);
+        if (still) return;
+        el.addEventListener('pointerenter', () => { hovered = el; setSpeed(HOVER); });
+        el.addEventListener('pointerleave', () => { if (hovered === el) hovered = null; setSpeed(IDLE); });
+        el.addEventListener('click', () => {
+            setSpeed(BURST);
+            clearTimeout(burstTimer);
+            burstTimer = setTimeout(() => setSpeed(hovered ? HOVER : IDLE), 300);
+        });
+    });
+}
 </script>
 </body>
 </html>
