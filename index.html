@@ -300,7 +300,8 @@
             --accent-deep: #1a8fe3;
             --display: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
             --font: 'Mona Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            --gutter: clamp(20px, 5vw, 80px);
+            --gutter: clamp(20px, 5vw, 128px);
+            --max: 2400px; /* content lines up with the nav's edges up to this width */
             --ease: cubic-bezier(0.2, 0, 0, 1);
             --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -389,10 +390,10 @@
            GENERIC SECTION LAYOUT
            ========================================================= */
         section { position: relative; }
-        .wrap { padding: clamp(80px, 12vw, 160px) var(--gutter); max-width: 1500px; margin: 0 auto; }
+        .wrap { padding: clamp(80px, 12vw, 160px) var(--gutter); max-width: var(--max); margin: 0 auto; }
         .sec-head { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 48px; align-items: end; margin-bottom: clamp(40px, 6vw, 80px); border-top: 1.5px solid var(--ink); padding-top: 22px; }
-        .sec-head h2 { font-family: var(--display); text-transform: uppercase; font-weight: 400; line-height: .92; font-size: clamp(44px, 6vw, 96px); }
-        .sec-head p { color: var(--ink-2); font-size: clamp(15px, 1.15vw, 18px); max-width: 60ch; }
+        .sec-head h2 { font-family: var(--display); text-transform: uppercase; font-weight: 400; line-height: .92; font-size: clamp(44px, 5.6vw, 136px); }
+        .sec-head p { color: var(--ink-2); font-size: clamp(15px, 1.05vw, 21px); max-width: 60ch; }
         .fade { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
         .fade.in { opacity: 1; transform: none; }
 
@@ -400,9 +401,9 @@
            STORY
            ========================================================= */
         #story .story-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
-        #story .manifesto { font-weight: 500; letter-spacing: -0.03em; line-height: 1.12; font-size: clamp(28px, 3.9vw, 60px); max-width: 22ch; margin-top: 18px; }
+        #story .manifesto { font-weight: 500; letter-spacing: -0.03em; line-height: 1.12; font-size: clamp(28px, 3.6vw, 84px); max-width: 22ch; margin-top: 18px; }
         #story .manifesto .wd { display: inline-block; opacity: .12; will-change: opacity; }
-        .portrait { border-radius: 18px; overflow: hidden; background: var(--bg-2); aspect-ratio: 4 / 5; position: relative; }
+        .portrait { width: 100%; max-width: 640px; justify-self: end; border-radius: 18px; overflow: hidden; background: var(--bg-2); aspect-ratio: 4 / 5; position: relative; }
         .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
         .portrait .tag { position: absolute; left: 14px; bottom: 14px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; }
         .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(60px, 8vw, 120px); border-top: 1.5px solid var(--ink); }
@@ -440,8 +441,8 @@
            EXPERIENCE — elastic accordion: the open role stretches, the rest fold into rails
            ========================================================= */
         #experience { background: var(--bg); }
-        #experience .exp-head { padding: clamp(80px, 12vw, 160px) var(--gutter) clamp(30px, 4vw, 50px); max-width: 1500px; margin: 0 auto; }
-        .exp-gallery { --spring: cubic-bezier(.34, 1.36, .5, 1); display: flex; gap: 12px; height: clamp(520px, 72vh, 660px); max-width: 1500px; margin: 0 auto; padding: 0 var(--gutter) clamp(80px, 12vw, 160px); box-sizing: content-box; }
+        #experience .exp-head { padding: clamp(80px, 12vw, 160px) var(--gutter) clamp(30px, 4vw, 50px); max-width: var(--max); margin: 0 auto; }
+        .exp-gallery { --spring: cubic-bezier(.34, 1.36, .5, 1); display: flex; gap: 12px; height: clamp(520px, 72vh, 780px); max-width: calc(var(--max) - 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter) clamp(80px, 12vw, 160px); box-sizing: content-box; }
         .exp-card { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border: 1.5px solid var(--ink); border-radius: 20px; background: var(--bg); color: var(--ink); cursor: pointer; transition: flex-grow .8s var(--spring), background-color .5s, box-shadow .35s; }
         .exp-card:hover:not(.active) { background: var(--bg-2); }
         .exp-card:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
@@ -458,17 +459,17 @@
         .exp-vt { writing-mode: vertical-rl; transform: rotate(180deg); margin-top: auto; display: flex; align-items: center; gap: 14px; white-space: nowrap; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
         .exp-vt b { font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: .01em; color: var(--ink); }
         /* open body: fixed width so text never re-wraps while the card springs open */
-        .exp-body { position: absolute; inset: 0 auto 0 0; width: min(640px, 64vw); display: flex; flex-direction: column; justify-content: space-between; padding: 30px 34px 34px; opacity: 0; transform: translateX(-14px); transition: opacity .25s, transform .25s; }
+        .exp-body { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 30px 34px 34px; opacity: 0; transform: translateX(-14px); transition: opacity .25s, transform .25s; }
         .exp-card.active .exp-body { opacity: 1; transform: none; transition: opacity .5s .28s, transform .7s .28s var(--ease-out); }
         .exp-top { display: flex; justify-content: space-between; align-items: flex-start; }
         .exp-card.active .idx { color: rgba(255,255,255,.55); }
         .exp-logo { display: inline-flex; align-items: center; justify-content: center; height: 76px; min-width: 76px; padding: 12px; background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; }
         .exp-logo img { display: block; height: 100%; width: auto; max-width: 170px; object-fit: contain; }
         .exp-logo.wide { padding: 20px 22px; }
-        .exp-text { display: flex; flex-direction: column; align-items: flex-start; }
+        .exp-text { display: flex; flex-direction: column; align-items: flex-start; width: min(720px, 56vw); }
         .exp-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.85); }
         .exp-chip .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px rgba(154,216,255,.3); animation: pulse 1.8s infinite; }
-        .exp-title { font-family: var(--display); text-transform: uppercase; font-weight: 400; line-height: .95; font-size: clamp(36px, 3.6vw, 58px); margin-top: 18px; }
+        .exp-title { font-family: var(--display); text-transform: uppercase; font-weight: 400; line-height: .95; font-size: clamp(36px, 3.4vw, 76px); margin-top: 18px; }
         .exp-co { color: rgba(255,255,255,.7); font-size: 15px; margin-top: 10px; font-weight: 500; }
         .exp-desc { color: rgba(255,255,255,.78); font-size: 15px; margin-top: 18px; max-width: 46ch; }
         .exp-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; padding: 11px 18px; border-radius: 999px; background: var(--accent); color: var(--ink); font-size: 13.5px; font-weight: 600; transition: background .25s, color .25s; }
@@ -638,9 +639,17 @@
             .col { border-right: 0; border-bottom: 1px solid var(--line); padding-left: 0 !important; }
             .col:last-child { border-bottom: 0; }
             #story .story-grid { grid-template-columns: 1fr; }
-            .portrait { max-width: 420px; }
+            .portrait { max-width: 420px; justify-self: start; }
             .hero-photo { right: 8vw; height: 88vh; }
             .now-box { display: none; }
+        }
+        @media (min-width: 1900px) {
+            .cert-reel { --tile-w: 280px; --tile-h: 364px; }
+            .cert-cap b { font-size: 15px; }
+            #nav ul a, .nav-cta, .nav-logo { font-size: 14.5px; }
+            .col p, .fl-card p, .now-row p, .exp-co, .exp-desc, .cm-iss, .hero-meta p { font-size: 17px; }
+            .fl-card p.score-note, .fl-card .url, .cert-note, .stat .l, .q-verify { font-size: 15px; }
+            .exp-cta, .btn, .hero-meta .cta { font-size: 15px; }
         }
         @media (max-width: 1100px) {
             #nav ul { position: fixed; top: 0; right: 0; height: 100vh; height: 100dvh; width: min(320px, 82vw); background: #fff; flex-direction: column; gap: 0; padding: 90px 28px; overflow-y: auto; transform: translateX(100%); visibility: hidden; transition: transform .4s var(--ease), visibility 0s .4s; box-shadow: -20px 0 60px -30px rgba(0,0,0,.25); }
@@ -670,7 +679,8 @@
             .exp-mark { width: 46px; height: 46px; }
             .exp-vt { writing-mode: horizontal-tb; transform: none; margin: 0; flex: 1; min-width: 0; justify-content: space-between; gap: 10px; font-size: 10px; }
             .exp-vt b { font-size: 24px; }
-            .exp-body { position: relative; width: auto; padding: 22px 22px 26px; gap: 30px; }
+            .exp-body { position: relative; padding: 22px 22px 26px; gap: 30px; }
+            .exp-text { width: auto; }
             .exp-logo { height: 64px; min-width: 64px; }
             .fl-grid { grid-template-columns: 1fr; }
             .cert-bar { flex-direction: column; gap: 14px; }
