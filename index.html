@@ -301,7 +301,8 @@
             --display: 'IBM Plex Sans Condensed', 'IBM Plex Sans', 'Arial Narrow', sans-serif;
             --display-w: 500;
             --font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            --gutter: clamp(20px, 5vw, 80px);
+            --gutter: clamp(20px, 5vw, 128px);
+            --max: 2400px; /* content lines up with the nav's edges up to this width */
             --ease: cubic-bezier(0.2, 0, 0, 1);
             --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -388,22 +389,13 @@
         .after-hero { position: relative; z-index: 5; background: var(--bg); box-shadow: 0 -30px 80px -40px rgba(0,0,0,.25); }
 
         /* =========================================================
-           MARQUEE
-           ========================================================= */
-        .marquee { overflow: hidden; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); background: var(--accent); padding: 14px 0; }
-        .marquee-track { display: flex; gap: 0; width: max-content; animation: marquee 32s linear infinite; }
-        .marquee-track span { font-family: var(--display); font-weight: var(--display-w); text-transform: uppercase; font-size: clamp(28px, 4.2vw, 64px); line-height: 1; padding: 0 22px; display: inline-flex; align-items: center; gap: 22px; white-space: nowrap; }
-        .marquee-track span::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
-        @keyframes marquee { to { transform: translateX(-50%); } }
-
-        /* =========================================================
            GENERIC SECTION LAYOUT
            ========================================================= */
         section { position: relative; }
-        .wrap { padding: clamp(80px, 12vw, 160px) var(--gutter); max-width: 1500px; margin: 0 auto; }
+        .wrap { padding: clamp(80px, 12vw, 160px) var(--gutter); max-width: var(--max); margin: 0 auto; }
         .sec-head { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 48px; align-items: end; margin-bottom: clamp(40px, 6vw, 80px); border-top: 1.5px solid var(--ink); padding-top: 22px; }
-        .sec-head h2 { font-family: var(--display); font-weight: var(--display-w); text-transform: uppercase; line-height: .92; font-size: clamp(44px, 6vw, 96px); }
-        .sec-head p { color: var(--ink-2); font-size: clamp(15px, 1.15vw, 18px); max-width: 60ch; }
+        .sec-head h2 { font-family: var(--display); font-weight: var(--display-w); text-transform: uppercase; line-height: .92; font-size: clamp(44px, 5.6vw, 136px); }
+        .sec-head p { color: var(--ink-2); font-size: clamp(15px, 1.05vw, 21px); max-width: 60ch; }
         .fade { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
         .fade.in { opacity: 1; transform: none; }
 
@@ -411,9 +403,9 @@
            STORY
            ========================================================= */
         #story .story-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
-        #story .manifesto { font-weight: 300; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(28px, 3.9vw, 60px); max-width: 22ch; margin-top: 18px; }
+        #story .manifesto { font-weight: 300; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(28px, 3.6vw, 84px); max-width: 22ch; margin-top: 18px; }
         #story .manifesto .wd { display: inline-block; opacity: .12; will-change: opacity; }
-        .portrait { border-radius: 18px; overflow: hidden; background: var(--bg-2); aspect-ratio: 4 / 5; position: relative; }
+        .portrait { width: 100%; max-width: 640px; justify-self: end; border-radius: 18px; overflow: hidden; background: var(--bg-2); aspect-ratio: 4 / 5; position: relative; }
         .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
         .portrait .tag { position: absolute; left: 14px; bottom: 14px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; }
         .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(60px, 8vw, 120px); border-top: 1.5px solid var(--ink); }
@@ -448,29 +440,43 @@
         .pill:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
 
         /* =========================================================
-           EXPERIENCE — pinned horizontal strip
+           EXPERIENCE — elastic accordion: the open role stretches, the rest fold into rails
            ========================================================= */
-        #experience { background: var(--bg); overflow: hidden; }
-        #experience .exp-head { padding: clamp(80px, 12vw, 160px) var(--gutter) 40px; max-width: 1500px; margin: 0 auto; }
-        .exp-viewport { height: 100vh; display: flex; align-items: center; }
-        .exp-track { display: flex; gap: 24px; padding: 0 var(--gutter); will-change: transform; }
-        .exp-card { flex: 0 0 auto; width: min(520px, 78vw); min-height: 56vh; border: 1.5px solid var(--ink); border-radius: 18px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; background: var(--bg); transition: box-shadow .35s; }
-        .exp-card:hover { box-shadow: 8px 8px 0 var(--accent); }
-        /* logo pinned under the top row, text pushed to the bottom, so every logo sits at the same height */
-        .exp-card > div:last-child { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
-        .exp-card > div:last-child .exp-title { margin-top: auto; padding-top: 22px; }
+        #experience { background: var(--bg); }
+        #experience .exp-head { padding: clamp(80px, 12vw, 160px) var(--gutter) clamp(30px, 4vw, 50px); max-width: var(--max); margin: 0 auto; }
+        .exp-gallery { --spring: cubic-bezier(.34, 1.36, .5, 1); display: flex; gap: 12px; height: clamp(520px, 72vh, 780px); max-width: calc(var(--max) - 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter) clamp(80px, 12vw, 160px); box-sizing: content-box; }
+        .exp-card { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border: 1.5px solid var(--ink); border-radius: 20px; background: var(--bg); color: var(--ink); cursor: pointer; transition: flex-grow .8s var(--spring), background-color .5s, box-shadow .35s; }
+        .exp-card:hover:not(.active) { background: var(--bg-2); }
+        .exp-card:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
+        .exp-card.active { flex-grow: 5.4; cursor: default; color: #fff; background-color: var(--ink); box-shadow: 8px 8px 0 var(--accent); }
+        /* the dark wash: a light-blue glow, plus a photo when the card sets --img */
+        .exp-card::before { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity .6s; pointer-events: none;
+            background: linear-gradient(0deg, rgba(15,15,16,.96) 0%, rgba(15,15,16,.72) 45%, rgba(15,15,16,.2) 100%), radial-gradient(90% 80% at 88% 8%, rgba(154,216,255,.42), transparent 60%), var(--img, none) center / cover; }
+        .exp-card.active::before { opacity: 1; }
+        /* folded rail */
+        .exp-rail { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px 0; transition: opacity .3s .25s; }
+        .exp-card.active .exp-rail { opacity: 0; transition-delay: 0s; pointer-events: none; }
+        .exp-mark { width: 52px; height: 52px; display: grid; place-items: center; padding: 8px; background: #fff; border: 1.5px solid var(--ink); border-radius: 14px; }
+        .exp-mark img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .exp-vt { writing-mode: vertical-rl; transform: rotate(180deg); margin-top: auto; display: flex; align-items: center; gap: 14px; white-space: nowrap; font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+        .exp-vt b { font-family: var(--display); font-weight: var(--display-w); font-size: 30px; letter-spacing: .01em; color: var(--ink); }
+        /* open body: fixed width so text never re-wraps while the card springs open */
+        .exp-body { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 30px 34px 34px; opacity: 0; transform: translateX(-14px); transition: opacity .25s, transform .25s; }
+        .exp-card.active .exp-body { opacity: 1; transform: none; transition: opacity .5s .28s, transform .7s .28s var(--ease-out); }
         .exp-top { display: flex; justify-content: space-between; align-items: flex-start; }
-        .exp-top .label { display: inline-flex; align-items: center; gap: 8px; }
-        .exp-top .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--ink); animation: pulse 1.8s infinite; }
-        .exp-logo { display: inline-flex; align-items: center; justify-content: center; height: 84px; min-width: 84px; padding: 12px; margin-top: 40px; background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; }
-        .exp-logo img { display: block; height: 100%; width: auto; max-width: 180px; object-fit: contain; }
+        .exp-card.active .idx { color: rgba(255,255,255,.55); }
+        .exp-logo { display: inline-flex; align-items: center; justify-content: center; height: 76px; min-width: 76px; padding: 12px; background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; }
+        .exp-logo img { display: block; height: 100%; width: auto; max-width: 170px; object-fit: contain; }
         .exp-logo.wide { padding: 20px 22px; }
-        .exp-title { font-family: var(--display); font-weight: var(--display-w); text-transform: uppercase; line-height: .95; font-size: clamp(34px, 3.4vw, 54px); margin-top: 22px; }
-        .exp-co { color: var(--ink-2); font-size: 15px; margin-top: 10px; font-weight: 400; }
-        .exp-co a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
-        .exp-co a:hover, .exp-co a:focus-visible { color: var(--accent-deep); text-decoration-color: currentColor; }
-        .exp-desc { color: inherit; opacity: .78; font-size: 15px; margin-top: 26px; max-width: 46ch; }
-        .exp-end { flex: 0 0 auto; width: 30vw; }
+        .exp-text { display: flex; flex-direction: column; align-items: flex-start; width: min(720px, calc((100vw - 2 * var(--gutter)) * .5 - 80px)); }
+        .exp-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+        .exp-chip .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px rgba(154,216,255,.3); animation: pulse 1.8s infinite; }
+        .exp-title { font-family: var(--display); font-weight: var(--display-w); text-transform: uppercase; line-height: .95; font-size: clamp(36px, 3.4vw, 76px); margin-top: 18px; }
+        .exp-co { color: rgba(255,255,255,.7); font-size: 15px; margin-top: 10px; font-weight: 400; }
+        .exp-desc { color: rgba(255,255,255,.78); font-size: 15px; margin-top: 18px; max-width: 46ch; }
+        .exp-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; padding: 11px 18px; border-radius: 999px; background: var(--accent); color: var(--ink); font-size: 13.5px; font-weight: 500; transition: background .25s, color .25s; }
+        .exp-cta:hover { background: #fff; }
+        .exp-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
         /* =========================================================
            SKILLS
@@ -507,40 +513,73 @@
         /* =========================================================
            CERTIFICATIONS
            ========================================================= */
-        /* one stack of cards per group; JS sets --d (depth) on each card and cycles them */
-        .cert-note { display: flex; align-items: flex-start; gap: 10px; max-width: 80ch; margin-bottom: clamp(30px, 4vw, 50px); font-size: 14px; color: var(--ink-2); }
+        /* one curved, endlessly streaming row; JS places every tile on the curve each frame */
+        .cert-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px 40px; }
+        .cert-note { display: flex; align-items: flex-start; gap: 10px; max-width: 80ch; font-size: 14px; color: var(--ink-2); }
         .cert-note .vchk { margin-top: 1px; }
         .vchk { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 1.5px solid var(--ink); display: inline-grid; place-items: center; flex: 0 0 auto; }
         .vchk::after { content: ''; width: 7px; height: 4px; border: solid var(--ink); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
-        .deck-groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 32px; }
-        .deck-head { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 4px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 18px; margin-right: 30px; }
-        .deck-head h3 { font-weight: 600; letter-spacing: -0.02em; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .deck-head .cnt { grid-column: 2; font-size: 12px; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
-        .deck { position: relative; aspect-ratio: 3 / 4; margin: 44px 30px 0 0; --off: 9px; --rot: 2.2deg; touch-action: pan-y; }
-        .deck:hover { --off: 14px; --rot: 3.4deg; }
-        .card { position: absolute; inset: 0; display: flex; flex-direction: column; border: 1.5px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--bg);
-            --d: 0; z-index: calc(20 - var(--d)); transform-origin: 50% 100%;
-            transform: translate(calc(var(--d) * var(--off)), calc(var(--d) * var(--off) * -1)) rotate(calc(var(--d) * var(--rot))) scale(calc(1 - var(--d) * .035));
-            transition: transform .55s var(--ease-out), opacity .4s, box-shadow .35s; }
-        .card.hidden { opacity: 0; pointer-events: none; }
-        .card.back { cursor: pointer; }
-        .card.back .card-info { opacity: .35; }
-        .card.top:hover { box-shadow: 8px 8px 0 var(--accent); }
-        .card.out { transform: translate(-60%, 14px) rotate(-10deg); opacity: 0; }
-        .card-media { flex: 1; min-height: 0; background: var(--bg-2); border-bottom: 1.5px solid var(--ink); }
-        .card-media img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
-        .card-media.doc img { padding: 14px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.12)); }
-        .card-info { padding: 16px 18px 18px; transition: opacity .3s; }
-        .card-info h4 { font-weight: 600; font-size: 15.5px; letter-spacing: -0.01em; line-height: 1.3; }
-        .card-info .iss { color: var(--ink-3); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; margin-top: 5px; }
-        .card-act { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12.5px; font-weight: 500; border-bottom: 1.5px solid var(--accent); }
-        .card.top:hover .card-act { border-color: var(--ink); }
-        .deck-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; margin-right: 30px; }
-        .deck-nav button { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; transition: background .25s; }
-        .deck-nav svg { width: 16px; height: 16px; display: block; }
-        .deck-nav button:hover { background: var(--accent); }
-        .deck-nav button:focus-visible, .card:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
-        .deck-pos { font-size: 12px; font-weight: 500; letter-spacing: .1em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+        .cert-search { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; margin-top: -6px; color: var(--ink-3); }
+        .cs-toggle { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid transparent; background: none; color: inherit; cursor: pointer; transition: color .25s, border-color .25s; }
+        .cs-toggle svg { width: 15px; height: 15px; display: block; }
+        .cs-toggle:hover, .cert-search.open .cs-toggle { color: var(--ink); border-color: var(--line); }
+        .cs-toggle:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+        .cert-search input { width: 0; opacity: 0; padding: 6px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; font: 400 13px var(--font); color: var(--ink); outline: none; -webkit-appearance: none; appearance: none; transition: width .45s var(--ease-out), opacity .3s, border-color .25s; }
+        .cert-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+        .cert-search input::placeholder { color: var(--ink-3); }
+        .cert-search.open input { width: min(200px, 46vw); opacity: 1; }
+        .cert-search input:focus { border-color: var(--ink); }
+        .cs-count { min-width: 4ch; font-size: 11px; font-weight: 500; letter-spacing: .08em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+        .cert-reel { --tile-w: 230px; --tile-h: 300px; position: relative; margin-top: clamp(10px, 2vw, 30px); }
+        #certifications { padding-bottom: clamp(30px, 5vw, 80px); }
+        #certifications .wrap { padding-bottom: 0; }
+        .cert-track { display: flex; gap: 20px; overflow-x: auto; padding: 40px var(--gutter) 60px; }
+        .cert { position: relative; flex: 0 0 auto; width: var(--tile-w); height: var(--tile-h); display: flex; flex-direction: column; border: 1.5px solid var(--ink); border-radius: 16px; overflow: hidden; background: var(--bg); transition: box-shadow .35s; }
+        .cert-img { flex: 1; min-height: 0; background: var(--bg-2); border-bottom: 1.5px solid var(--ink); }
+        .cert-img img { width: 100%; height: 100%; object-fit: contain; padding: 18px; pointer-events: none; }
+        .cert-img.doc img { padding: 12px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.12)); }
+        .cert-cap { display: block; padding: 12px 14px 14px; }
+        .cert-cap b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em; line-height: 1.3; }
+        .cert-cap i { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-style: normal; color: var(--ink-3); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cert-cap .vchk { width: 14px; height: 14px; border-width: 1.2px; }
+        .cert-cap .vchk::after { width: 5px; height: 3px; border-width: 0 0 1.5px 1.5px; }
+        .cert:hover { box-shadow: 6px 6px 0 var(--accent); }
+        .cert:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
+        .cert-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-3); font-size: 14px; pointer-events: none; }
+        .cert-empty[hidden] { display: none; }
+        /* live mode: tiles are absolutely placed by JS in a 3D scene */
+        .cert-reel.is-live { height: calc(var(--tile-h) + 120px); perspective: 1100px; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+        .cert-reel.is-live.dragging { cursor: grabbing; }
+        .cert-reel.is-live .cert-track { position: absolute; inset: 0; display: block; padding: 0; overflow: visible; transform-style: preserve-3d; }
+        .cert-reel.is-live .cert { position: absolute; left: 0; top: 60px; will-change: transform, opacity; -webkit-user-drag: none; }
+        .cert.off { display: none !important; }
+
+        /* detail view */
+        .cert-modal { margin: auto; width: min(920px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1.5px solid var(--ink); border-radius: 22px; background: var(--bg); color: var(--ink); overflow: auto; box-shadow: 14px 14px 0 var(--accent); }
+        .cert-modal::backdrop { background: rgba(255,255,255,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .cert-modal[open] { display: grid; grid-template-columns: 1.15fr 1fr; animation: cm-in .45s var(--ease-out); }
+        @keyframes cm-in { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+        .cm-media { background: var(--bg-2); border-right: 1.5px solid var(--ink); display: grid; place-items: center; min-height: 380px; padding: clamp(20px, 3vw, 36px); }
+        .cm-media img { max-width: 100%; max-height: 62vh; object-fit: contain; }
+        .cm-media.doc img { filter: drop-shadow(0 14px 30px rgba(0,0,0,.16)); }
+        .cm-body { position: relative; display: flex; flex-direction: column; padding: clamp(26px, 3vw, 40px); padding-top: 64px; }
+        .cm-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--bg); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; transition: background .25s; }
+        .cm-group { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-deep); }
+        .cm-body h3 { margin-top: 10px; font-weight: 600; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -0.02em; line-height: 1.15; }
+        .cm-iss { margin-top: 8px; color: var(--ink-2); font-size: 15px; }
+        .cm-meta { margin-top: 26px; border-top: 1px solid var(--line); }
+        .cm-meta div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+        .cm-meta dt { color: var(--ink-3); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; padding-top: 2px; }
+        .cm-meta dd { display: flex; align-items: center; gap: 8px; }
+        .cm-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 13px 20px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--accent); color: var(--ink); font-size: 14px; font-weight: 500; transition: background .25s, color .25s; }
+        .cm-link:hover { background: var(--ink); color: var(--accent); }
+        .cm-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 30px; }
+        .cm-nav button { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; transition: background .25s; }
+        .cm-nav svg { width: 16px; height: 16px; display: block; }
+        .cm-nav button:hover, .cm-close:hover { background: var(--accent); }
+        .cm-nav button:focus-visible, .cm-close:focus-visible, .cm-link:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
+        .cm-pos { font-size: 12px; font-weight: 500; letter-spacing: .1em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
         /* =========================================================
            NOW (working on)
@@ -572,17 +611,6 @@
         .contact-meta { color: rgba(255,255,255,.55); font-size: 14px; }
         footer { background: var(--ink); color: rgba(255,255,255,.45); padding: 26px var(--gutter); border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: space-between; gap: 20px; font-size: 11.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
 
-        /* =========================================================
-           LIGHTBOX
-           ========================================================= */
-        .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 30px; }
-        .lightbox.open { display: flex; }
-        .lightbox-inner { max-width: 1000px; width: 100%; text-align: center; }
-        .lightbox-inner img { max-height: 76vh; width: auto; max-width: 100%; margin: 0 auto; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); border-radius: 12px; }
-        .lightbox-title { margin-top: 16px; color: var(--ink-2); font-size: 14px; font-weight: 400; }
-        .lightbox-close { position: fixed; top: 22px; right: 26px; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--ink); background: #fff; font-size: 22px; cursor: pointer; }
-        .lightbox-actions { margin-top: 14px; }
-        .lightbox-actions a { font-size: 13px; font-weight: 500; border-bottom: 1.5px solid var(--accent); }
 
 
         /* =========================================================
@@ -592,8 +620,6 @@
         .nav-logo .q { position: relative; }
         .nav-logo .q::after { content: ''; position: absolute; inset: -6px; border: 1px solid var(--ink); border-radius: 50%; opacity: .55; animation: orbit 6s linear infinite; }
         @keyframes orbit { from { transform: rotate(0deg) scaleY(.38); } to { transform: rotate(360deg) scaleY(.38); } }
-        /* marquee separator: a tiny qubit instead of a dot */
-        .marquee-track span::after { width: 14px; height: 14px; background: radial-gradient(circle, var(--ink) 0 32%, transparent 36%); border: 2px solid var(--ink); }
         /* section heads: the top rule becomes a circuit wire with an H gate, a state and a measurement */
         .sec-head { position: relative; }
         .sec-head::after { content: ''; position: absolute; right: 0; top: -12px; width: 86px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 22'%3E%3Crect x='1' y='1' width='20' height='20' rx='3' fill='%23fff' stroke='%230f0f10' stroke-width='1.5'/%3E%3Cpath d='M7.5 6.5v9M14.5 6.5v9M7.5 11h7' fill='none' stroke='%230f0f10' stroke-width='1.4'/%3E%3Ccircle cx='43' cy='11' r='4.5' fill='%239ad8ff' stroke='%230f0f10' stroke-width='1.5'/%3E%3Crect x='65' y='1' width='20' height='20' rx='3' fill='%23fff' stroke='%230f0f10' stroke-width='1.5'/%3E%3Cpath d='M69 15a6 6 0 0 1 12 0' fill='none' stroke='%230f0f10' stroke-width='1.3'/%3E%3Cpath d='M75 15l4-6' stroke='%230f0f10' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain; }
@@ -615,13 +641,17 @@
             .col { border-right: 0; border-bottom: 1px solid var(--line); padding-left: 0 !important; }
             .col:last-child { border-bottom: 0; }
             #story .story-grid { grid-template-columns: 1fr; }
-            .portrait { max-width: 420px; }
+            .portrait { max-width: 420px; justify-self: start; }
             .hero-photo { right: 8vw; height: 88vh; }
             .now-box { display: none; }
         }
-        @media (max-width: 1279px) {
-            .deck-groups { grid-template-columns: repeat(2, 1fr); gap: 56px 40px; }
-            .deck-group { max-width: 460px; }
+        @media (min-width: 1900px) {
+            .cert-reel { --tile-w: 280px; --tile-h: 364px; }
+            .cert-cap b { font-size: 15px; }
+            #nav ul a, .nav-cta, .nav-logo { font-size: 14.5px; }
+            .col p, .fl-card p, .now-row p, .exp-co, .exp-desc, .cm-iss, .hero-meta p { font-size: 17px; }
+            .fl-card p.score-note, .fl-card .url, .cert-note, .stat .l, .q-verify { font-size: 15px; }
+            .exp-cta, .btn, .hero-meta .cta { font-size: 15px; }
         }
         @media (max-width: 1100px) {
             #nav ul { position: fixed; top: 0; right: 0; height: 100vh; height: 100dvh; width: min(320px, 82vw); background: #fff; flex-direction: column; gap: 0; padding: 90px 28px; overflow-y: auto; transform: translateX(100%); visibility: hidden; transition: transform .4s var(--ease), visibility 0s .4s; box-shadow: -20px 0 60px -30px rgba(0,0,0,.25); }
@@ -643,30 +673,39 @@
             .hero-meta .cta { display: none; }
             .hero-scroll { display: none; }
             .sec-head { grid-template-columns: 1fr; }
-            .exp-viewport { height: auto; display: block; padding-bottom: 60px; }
-            .exp-track { flex-direction: column; padding: 0 20px; transform: none !important; }
-            .exp-card { width: 100%; min-height: 0; }
-            .exp-logo { margin-top: 26px; height: 68px; min-width: 68px; }
-            .exp-title, .exp-card > div:last-child .exp-title { padding-top: 18px; }
-            .exp-end { display: none; }
+            /* phones: the accordion turns vertical */
+            .exp-gallery { flex-direction: column; height: auto; gap: 10px; padding: 0 20px 80px; }
+            .exp-card { flex: none; max-height: 78px; transition: max-height .7s var(--ease-out), background-color .5s, box-shadow .35s; }
+            .exp-card.active { max-height: 760px; }
+            .exp-rail { flex-direction: row; padding: 0 16px; gap: 14px; }
+            .exp-mark { width: 46px; height: 46px; }
+            .exp-vt { writing-mode: horizontal-tb; transform: none; margin: 0; flex: 1; min-width: 0; justify-content: space-between; gap: 10px; font-size: 10px; }
+            .exp-vt b { font-size: 24px; }
+            .exp-body { position: relative; padding: 22px 22px 26px; gap: 30px; }
+            .exp-text { width: auto; }
+            .exp-logo { height: 64px; min-width: 64px; }
             .fl-grid { grid-template-columns: 1fr; }
-            .deck-groups { gap: 48px 28px; }
-            .deck { margin: 38px 24px 0 0; --off: 7px; }
-            .deck-nav, .deck-head { margin-right: 24px; }
+            .cert-bar { flex-direction: column; gap: 14px; }
+            .cert-search { margin: 0 0 0 -8px; }
+            .cert-reel { --tile-w: 180px; --tile-h: 240px; }
+            .cert-modal[open] { grid-template-columns: 1fr; }
+            .cm-media { min-height: 0; border-right: 0; border-bottom: 1.5px solid var(--ink); }
+            .cm-media img { max-height: 38vh; }
+            .cm-body { padding-top: 26px; }
+            .cm-close { top: 12px; right: 12px; position: fixed; }
             .now-row { grid-template-columns: 1fr; gap: 8px; }
             .now-row .idx { order: -1; }
             #quantum { height: auto; min-height: 0; padding: 120px 0; }
             #quantum .media::after { background: linear-gradient(180deg, rgba(245,245,242,.92), rgba(245,245,242,.8)); }
             footer { flex-direction: column; }
         }
-        @media (max-width: 560px) {
-            .deck-groups { grid-template-columns: 1fr; }
-        }
         @media (prefers-reduced-motion: reduce) {
             .fade { opacity: 1; transform: none; }
             #story .manifesto .wd { opacity: 1; }
-            .hero-scroll .bar::after, .now-box .dot, .marquee-track, .nav-logo .q::after, .status i, .exp-top .live { animation: none !important; }
-            .card, .q-panel { transition: none !important; }
+            .hero-scroll .bar::after, .now-box .dot, .nav-logo .q::after, .status i, .exp-chip .live { animation: none !important; }
+            .exp-card, .exp-rail, .exp-body { transition: none !important; }
+            .q-panel { transition: none !important; }
+            .cert-modal[open] { animation: none; }
             #loader { display: none; }
         }
         /* =========================================================
@@ -681,7 +720,7 @@
         .lm-ring canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: inherit; }
         .lm-src { position: fixed; left: 0; top: 0; width: 260px; height: 80px; opacity: 0; pointer-events: none; z-index: -1; }
     </style>
-    <noscript><style>.fade, #story .manifesto .wd { opacity: 1 !important; transform: none !important; } #loader { display: none; } .deck { aspect-ratio: auto; display: grid; gap: 16px; } .card { position: relative; transform: none; min-height: 380px; } .deck-nav { display: none; }</style></noscript>
+    <noscript><style>.fade, #story .manifesto .wd { opacity: 1 !important; transform: none !important; } #loader { display: none; } .cert-search { display: none; }</style></noscript>
 </head>
 <body class="loading">
 
@@ -736,13 +775,6 @@
 </div>
 
 <div class="after-hero">
-
-<!-- ============ MARQUEE ============ -->
-<div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marquee-track">
-        <span>AI Engineering</span><span>Quantum</span><span>Regulatory Affairs</span><span>Innovation Management</span><span>Automation</span><span>Healthcare Tech</span>
-    </div>
-</div>
 
 <!-- ============ STORY ============ -->
 <section id="story">
@@ -808,37 +840,88 @@
     <div class="exp-head">
         <div class="sec-head" style="margin-bottom:0">
             <h2>Experience</h2>
-            <p>Roles across healthcare tech, enterprise IT and management consulting. Scroll to move along the timeline.</p>
+            <p>Roles across healthcare tech, enterprise IT and management consulting. Hover or tap a role to open it.</p>
         </div>
     </div>
-    <div class="exp-viewport">
-        <div class="exp-track" id="exp-track">
-            <article class="exp-card">
-                <div class="exp-top"><span class="idx">01</span><span class="label"><span class="live"></span>Current</span></div>
-                <div><span class="exp-logo wide"><img src="media/logos/ibm.svg" alt="IBM logo" loading="lazy"></span><h3 class="exp-title">Master Student, IBM TLS Sales</h3><div class="exp-co"><a href="https://www.ibm.com/de-de" target="_blank" rel="noopener">IBM Deutschland</a> &middot; Hamburg</div><p class="exp-desc">Dual-study programme combining master-level coursework with hands-on work in IBM Technology Lifecycle Services sales. IBM Quantum Associate Ambassador.</p></div>
+    <div class="exp-gallery fade" id="exp-gallery">
+            <article class="exp-card active" tabindex="0" aria-label="Master Student, IBM TLS Sales, IBM Deutschland">
+                <div class="exp-rail" aria-hidden="true"><span class="idx">01</span><span class="exp-mark"><img src="media/logos/ibm.svg" alt="" loading="lazy"></span><span class="exp-vt"><b>IBM</b>Current</span></div>
+                <div class="exp-body">
+                    <div class="exp-top"><span class="idx">01</span><span class="exp-logo wide"><img src="media/logos/ibm.svg" alt="IBM logo" loading="lazy"></span></div>
+                    <div class="exp-text">
+                        <span class="exp-chip"><span class="live"></span>Current</span>
+                        <h3 class="exp-title">Master Student, IBM TLS Sales</h3>
+                        <div class="exp-co">IBM Deutschland &middot; Hamburg</div>
+                        <p class="exp-desc">Dual-study programme combining master-level coursework with hands-on work in IBM Technology Lifecycle Services sales. IBM Quantum Associate Ambassador.</p>
+                        <a class="exp-cta" href="https://www.ibm.com/de-de" target="_blank" rel="noopener">Visit IBM &nearr;</a>
+                    </div>
+                </div>
             </article>
-            <article class="exp-card">
-                <div class="exp-top"><span class="idx">02</span><span class="label">Oct 2024 &ndash; Mar 2025</span></div>
-                <div><span class="exp-logo"><img src="media/logos/zelos.png" alt="ZELOS logo" loading="lazy"></span><h3 class="exp-title">Associate</h3><div class="exp-co"><a href="https://www.zelos.consulting" target="_blank" rel="noopener">ZELOS Management Consultants</a> &middot; Hamburg</div><p class="exp-desc">Simplified over 8M lines of client data using VBA. Instructed IT clients on Excel and VBA analytics. Created potential-client analyses for ZELOS.</p></div>
+            <article class="exp-card" tabindex="0" aria-label="Associate, ZELOS Management Consultants">
+                <div class="exp-rail" aria-hidden="true"><span class="idx">02</span><span class="exp-mark"><img src="media/logos/zelos.png" alt="" loading="lazy"></span><span class="exp-vt"><b>ZELOS</b>Oct 2024 &ndash; Mar 2025</span></div>
+                <div class="exp-body">
+                    <div class="exp-top"><span class="idx">02</span><span class="exp-logo"><img src="media/logos/zelos.png" alt="ZELOS logo" loading="lazy"></span></div>
+                    <div class="exp-text">
+                        <span class="exp-chip">Oct 2024 &ndash; Mar 2025</span>
+                        <h3 class="exp-title">Associate</h3>
+                        <div class="exp-co">ZELOS Management Consultants &middot; Hamburg</div>
+                        <p class="exp-desc">Simplified over 8M lines of client data using VBA. Instructed IT clients on Excel and VBA analytics. Created potential-client analyses for ZELOS.</p>
+                        <a class="exp-cta" href="https://www.zelos.consulting" target="_blank" rel="noopener">Visit ZELOS &nearr;</a>
+                    </div>
+                </div>
             </article>
-            <article class="exp-card">
-                <div class="exp-top"><span class="idx">03</span><span class="label">May 2023 &ndash; Oct 2024</span></div>
-                <div><span class="exp-logo"><img src="media/logos/orthopy.png" alt="Orthopy logo" loading="lazy"></span><h3 class="exp-title">Junior RA / QM Associate</h3><div class="exp-co"><a href="https://orthopy.de" target="_blank" rel="noopener">Orthopy Health GmbH</a> &middot; Hamburg</div><p class="exp-desc">Strategic regulatory guidance for global markets. Audits, CAPA implementation, QMS changes, and key regulatory contact.</p></div>
+            <article class="exp-card" tabindex="0" aria-label="Junior RA / QM Associate, Orthopy Health GmbH">
+                <div class="exp-rail" aria-hidden="true"><span class="idx">03</span><span class="exp-mark"><img src="media/logos/orthopy.png" alt="" loading="lazy"></span><span class="exp-vt"><b>Orthopy</b>May 2023 &ndash; Oct 2024</span></div>
+                <div class="exp-body">
+                    <div class="exp-top"><span class="idx">03</span><span class="exp-logo"><img src="media/logos/orthopy.png" alt="Orthopy logo" loading="lazy"></span></div>
+                    <div class="exp-text">
+                        <span class="exp-chip">May 2023 &ndash; Oct 2024</span>
+                        <h3 class="exp-title">Junior RA / QM Associate</h3>
+                        <div class="exp-co">Orthopy Health GmbH &middot; Hamburg</div>
+                        <p class="exp-desc">Strategic regulatory guidance for global markets. Audits, CAPA implementation, QMS changes, and key regulatory contact.</p>
+                        <a class="exp-cta" href="https://orthopy.de" target="_blank" rel="noopener">Visit Orthopy &nearr;</a>
+                    </div>
+                </div>
             </article>
-            <article class="exp-card">
-                <div class="exp-top"><span class="idx">04</span><span class="label">Apr 2022 &ndash; Dec 2022</span></div>
-                <div><span class="exp-logo"><img src="media/logos/alio.png" alt="Alio logo" loading="lazy"></span><h3 class="exp-title">Patient Coach</h3><div class="exp-co"><a href="https://www.aliohealth.com" target="_blank" rel="noopener">Alio Health Services</a> &middot; Canada</div><p class="exp-desc">Coached patients during enrollment and PSVT episodes in clinical study trials.</p></div>
+            <article class="exp-card" tabindex="0" aria-label="Patient Coach, Alio Health Services">
+                <div class="exp-rail" aria-hidden="true"><span class="idx">04</span><span class="exp-mark"><img src="media/logos/alio.png" alt="" loading="lazy"></span><span class="exp-vt"><b>Alio</b>Apr 2022 &ndash; Dec 2022</span></div>
+                <div class="exp-body">
+                    <div class="exp-top"><span class="idx">04</span><span class="exp-logo"><img src="media/logos/alio.png" alt="Alio logo" loading="lazy"></span></div>
+                    <div class="exp-text">
+                        <span class="exp-chip">Apr 2022 &ndash; Dec 2022</span>
+                        <h3 class="exp-title">Patient Coach</h3>
+                        <div class="exp-co">Alio Health Services &middot; Canada</div>
+                        <p class="exp-desc">Coached patients during enrollment and PSVT episodes in clinical study trials.</p>
+                        <a class="exp-cta" href="https://www.aliohealth.com" target="_blank" rel="noopener">Visit Alio &nearr;</a>
+                    </div>
+                </div>
             </article>
-            <article class="exp-card">
-                <div class="exp-top"><span class="idx">05</span><span class="label">Nov 2021 &ndash; Oct 2022</span></div>
-                <div><span class="exp-logo"><img src="media/logos/philips.png" alt="Philips logo" loading="lazy"></span><h3 class="exp-title">Student Worker, Logistics</h3><div class="exp-co"><a href="https://www.philips.de" target="_blank" rel="noopener">Philips GmbH Market DACH</a> &middot; Hamburg</div><p class="exp-desc">Managed tasks for supply-chain support workers and coordinated with suppliers for timely delivery resolution.</p></div>
+            <article class="exp-card" tabindex="0" aria-label="Student Worker, Logistics, Philips GmbH Market DACH">
+                <div class="exp-rail" aria-hidden="true"><span class="idx">05</span><span class="exp-mark"><img src="media/logos/philips.png" alt="" loading="lazy"></span><span class="exp-vt"><b>Philips</b>Nov 2021 &ndash; Oct 2022</span></div>
+                <div class="exp-body">
+                    <div class="exp-top"><span class="idx">05</span><span class="exp-logo"><img src="media/logos/philips.png" alt="Philips logo" loading="lazy"></span></div>
+                    <div class="exp-text">
+                        <span class="exp-chip">Nov 2021 &ndash; Oct 2022</span>
+                        <h3 class="exp-title">Student Worker, Logistics</h3>
+                        <div class="exp-co">Philips GmbH Market DACH &middot; Hamburg</div>
+                        <p class="exp-desc">Managed tasks for supply-chain support workers and coordinated with suppliers for timely delivery resolution.</p>
+                        <a class="exp-cta" href="https://www.philips.de" target="_blank" rel="noopener">Visit Philips &nearr;</a>
+                    </div>
+                </div>
             </article>
-            <article class="exp-card">
-                <div class="exp-top"><span class="idx">06</span><span class="label">Aug 2021 &ndash; Sep 2021</span></div>
-                <div><span class="exp-logo"><img src="media/logos/vci.png" alt="VCI logo" loading="lazy"></span><h3 class="exp-title">Internship, Policy &amp; Research</h3><div class="exp-co"><a href="https://www.vci.de/hessen/startseite.jsp" target="_blank" rel="noopener">VCI Hessen</a> &middot; Frankfurt</div><p class="exp-desc">Assisted the Director in meeting preparation and contributed research findings to published articles.</p></div>
+            <article class="exp-card" tabindex="0" aria-label="Internship, Policy &amp; Research, VCI Hessen">
+                <div class="exp-rail" aria-hidden="true"><span class="idx">06</span><span class="exp-mark"><img src="media/logos/vci.png" alt="" loading="lazy"></span><span class="exp-vt"><b>VCI</b>Aug 2021 &ndash; Sep 2021</span></div>
+                <div class="exp-body">
+                    <div class="exp-top"><span class="idx">06</span><span class="exp-logo"><img src="media/logos/vci.png" alt="VCI logo" loading="lazy"></span></div>
+                    <div class="exp-text">
+                        <span class="exp-chip">Aug 2021 &ndash; Sep 2021</span>
+                        <h3 class="exp-title">Internship, Policy &amp; Research</h3>
+                        <div class="exp-co">VCI Hessen &middot; Frankfurt</div>
+                        <p class="exp-desc">Assisted the Director in meeting preparation and contributed research findings to published articles.</p>
+                        <a class="exp-cta" href="https://www.vci.de/hessen/startseite.jsp" target="_blank" rel="noopener">Visit VCI &nearr;</a>
+                    </div>
+                </div>
             </article>
-            <div class="exp-end"></div>
-        </div>
     </div>
 </section>
 
@@ -915,106 +998,92 @@
 <!-- ============ CERTIFICATIONS ============ -->
 <section id="certifications">
     <div class="wrap">
-        <div class="sec-head fade"><h2>Certifications</h2><p>Credentials across quantum, AI, enterprise sales and quality management, grouped into stacks.</p></div>
-        <p class="cert-note fade"><span class="vchk"></span>Certificates are easy to fake in the AI era, so every card with this mark opens its public record at the issuer. Click a card to check it, or flip through each stack with the arrows.</p>
-        <div class="deck-groups">
-        <div class="deck-group fade">
-            <div class="deck-head"><span class="idx">01</span><h3>Quantum</h3><span class="cnt">5 &middot; all verified</span></div>
-            <div class="deck" data-deck>
-                <a class="card" href="https://www.credly.com/badges/4009a43d-2cd8-47e7-84a3-0209c7ac0860/public_url" target="_blank" rel="noopener">
-                    <div class="card-media"><img src="media/certificates/badges/quantum-associate-ambassador.png" alt="IBM Quantum Associate Ambassador" loading="lazy"></div>
-                    <div class="card-info"><h4>IBM Quantum Associate Ambassador</h4><div class="iss">IBM Quantum</div><span class="card-act"><span class="vchk"></span>Verify on Credly &nearr;</span></div>
-                </a>
-                <a class="card" href="https://www.credly.com/badges/e93eb9f7-449e-4739-9fe5-6b98e8680858/public_url" target="_blank" rel="noopener">
-                    <div class="card-media"><img src="media/certificates/badges/quantum-safe-conversations.png" alt="IBM Quantum-Safe Conversations" loading="lazy"></div>
-                    <div class="card-info"><h4>IBM Quantum-Safe Conversations</h4><div class="iss">IBM</div><span class="card-act"><span class="vchk"></span>Verify on Credly &nearr;</span></div>
-                </a>
-                <a class="card" href="https://www.credly.com/badges/83ed02d5-087c-44eb-9a7d-c96b81c43bb0/public_url" target="_blank" rel="noopener">
-                    <div class="card-media"><img src="media/certificates/badges/quantum-business-foundations.png" alt="Quantum Business Foundations" loading="lazy"></div>
-                    <div class="card-info"><h4>Quantum Business Foundations</h4><div class="iss">IBM</div><span class="card-act"><span class="vchk"></span>Verify on Credly &nearr;</span></div>
-                </a>
-                <a class="card" href="https://www.credly.com/badges/87aa2a45-1483-40b1-9471-2ae1f1dab3f3/public_url" target="_blank" rel="noopener">
-                    <div class="card-media"><img src="media/certificates/badges/quantum-hpc.png" alt="Integrating Quantum and High-Performance Computing" loading="lazy"></div>
-                    <div class="card-info"><h4>Integrating Quantum and High-Performance Computing</h4><div class="iss">IBM</div><span class="card-act"><span class="vchk"></span>Verify on Credly &nearr;</span></div>
-                </a>
-                <a class="card" href="https://www.credly.com/badges/77a39b83-ae90-46b1-b67e-f2f30758b3f1/public_url" target="_blank" rel="noopener">
-                    <div class="card-media"><img src="media/certificates/badges/basics-quantum-information.png" alt="Basics of Quantum Information" loading="lazy"></div>
-                    <div class="card-info"><h4>Basics of Quantum Information</h4><div class="iss">IBM</div><span class="card-act"><span class="vchk"></span>Verify on Credly &nearr;</span></div>
-                </a>
+        <div class="sec-head fade"><h2>Certifications</h2><p>Credentials across quantum, AI, enterprise sales and quality management.</p></div>
+        <div class="cert-bar fade">
+            <p class="cert-note"><span class="vchk"></span>Certificates are easy to fake in the AI era, so every certificate with this mark links to its public record at the issuer. Click one for details, or drag the row to browse.</p>
+            <div class="cert-search" role="search">
+                <button type="button" class="cs-toggle" aria-label="Search certificates" aria-controls="cert-q" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg></button>
+                <input type="search" id="cert-q" placeholder="Search certificates" aria-label="Search certificates" autocomplete="off" spellcheck="false" tabindex="-1">
+                <span class="cs-count" aria-live="polite"></span>
             </div>
-            <div class="deck-nav"><button type="button" data-prev aria-label="Previous certificate"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button><span class="deck-pos" aria-live="polite"></span><button type="button" data-next aria-label="Next certificate"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
         </div>
-        <div class="deck-group fade">
-            <div class="deck-head"><span class="idx">02</span><h3>AI &amp; Innovation</h3><span class="cnt">5 &middot; all verified</span></div>
-            <div class="deck" data-deck>
-                <a class="card" href="https://www.credly.com/badges/3c15dc56-02b2-4551-9e45-6d2d8d116c87/public_url" target="_blank" rel="noopener">
-                    <div class="card-media"><img src="media/certificates/badges/ai-fundamentals.png" alt="Artificial Intelligence Fundamentals" loading="lazy"></div>
-                    <div class="card-info"><h4>Artificial Intelligence Fundamentals</h4><div class="iss">IBM SkillsBuild</div><span class="card-act"><span class="vchk"></span>Verify on Credly &nearr;</span></div>
-                </a>
-                <a class="card" href="https://www.credly.com/badges/10412b9e-7093-456a-84ae-1b35c42650a3/public_url" target="_blank" rel="noopener">
-                    <div class="card-media"><img src="media/certificates/badges/design-thinking-practitioner.png" alt="Enterprise Design Thinking Practitioner" loading="lazy"></div>
-                    <div class="card-info"><h4>Enterprise Design Thinking Practitioner</h4><div class="iss">IBM SkillsBuild</div><span class="card-act"><span class="vchk"></span>Verify on Credly &nearr;</span></div>
-                </a>
-                <a class="card" href="https://www.credly.com/badges/6d4820b9-a32f-4f8d-9391-279236d43ee0/public_url" target="_blank" rel="noopener">
-                    <div class="card-media"><img src="media/certificates/badges/garage-foundation.png" alt="IBM Garage Foundation" loading="lazy"></div>
-                    <div class="card-info"><h4>IBM Garage Foundation</h4><div class="iss">IBM</div><span class="card-act"><span class="vchk"></span>Verify on Credly &nearr;</span></div>
-                </a>
-                <a class="card" href="https://www.credly.com/badges/30412fa2-65e3-4d0b-90c7-9b09f47dc850/public_url" target="_blank" rel="noopener">
-                    <div class="card-media"><img src="media/certificates/badges/garage-essentials.png" alt="IBM Garage Essentials" loading="lazy"></div>
-                    <div class="card-info"><h4>IBM Garage Essentials</h4><div class="iss">IBM</div><span class="card-act"><span class="vchk"></span>Verify on Credly &nearr;</span></div>
-                </a>
-                <a class="card" href="https://www.credly.com/badges/eb513163-4682-4619-b15e-8106571275de/public_url" target="_blank" rel="noopener">
-                    <div class="card-media"><img src="media/certificates/badges/growth-behaviors.png" alt="IBM Growth Behaviors" loading="lazy"></div>
-                    <div class="card-info"><h4>IBM Growth Behaviors</h4><div class="iss">IBM</div><span class="card-act"><span class="vchk"></span>Verify on Credly &nearr;</span></div>
-                </a>
-            </div>
-            <div class="deck-nav"><button type="button" data-prev aria-label="Previous certificate"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button><span class="deck-pos" aria-live="polite"></span><button type="button" data-next aria-label="Next certificate"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+    </div>
+    <div class="cert-reel fade" data-reel>
+        <div class="cert-track">
+            <a class="cert" href="https://www.credly.com/badges/4009a43d-2cd8-47e7-84a3-0209c7ac0860/public_url" data-group="Quantum" data-verify="Credly" target="_blank" rel="noopener">
+                <span class="cert-img"><img src="media/certificates/badges/quantum-associate-ambassador.png" alt="IBM Quantum Associate Ambassador" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>IBM Quantum Associate Ambassador</b><i><span class="vchk"></span>IBM Quantum</i></span>
+            </a>
+            <a class="cert" href="https://www.credly.com/badges/e93eb9f7-449e-4739-9fe5-6b98e8680858/public_url" data-group="Quantum" data-verify="Credly" target="_blank" rel="noopener">
+                <span class="cert-img"><img src="media/certificates/badges/quantum-safe-conversations.png" alt="IBM Quantum-Safe Conversations" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>IBM Quantum-Safe Conversations</b><i><span class="vchk"></span>IBM</i></span>
+            </a>
+            <a class="cert" href="https://www.credly.com/badges/83ed02d5-087c-44eb-9a7d-c96b81c43bb0/public_url" data-group="Quantum" data-verify="Credly" target="_blank" rel="noopener">
+                <span class="cert-img"><img src="media/certificates/badges/quantum-business-foundations.png" alt="Quantum Business Foundations" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>Quantum Business Foundations</b><i><span class="vchk"></span>IBM</i></span>
+            </a>
+            <a class="cert" href="https://www.credly.com/badges/87aa2a45-1483-40b1-9471-2ae1f1dab3f3/public_url" data-group="Quantum" data-verify="Credly" target="_blank" rel="noopener">
+                <span class="cert-img"><img src="media/certificates/badges/quantum-hpc.png" alt="Integrating Quantum and High-Performance Computing" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>Integrating Quantum and High-Performance Computing</b><i><span class="vchk"></span>IBM</i></span>
+            </a>
+            <a class="cert" href="https://www.credly.com/badges/77a39b83-ae90-46b1-b67e-f2f30758b3f1/public_url" data-group="Quantum" data-verify="Credly" target="_blank" rel="noopener">
+                <span class="cert-img"><img src="media/certificates/badges/basics-quantum-information.png" alt="Basics of Quantum Information" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>Basics of Quantum Information</b><i><span class="vchk"></span>IBM</i></span>
+            </a>
+            <a class="cert" href="https://www.credly.com/badges/3c15dc56-02b2-4551-9e45-6d2d8d116c87/public_url" data-group="AI &amp; Innovation" data-verify="Credly" target="_blank" rel="noopener">
+                <span class="cert-img"><img src="media/certificates/badges/ai-fundamentals.png" alt="Artificial Intelligence Fundamentals" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>Artificial Intelligence Fundamentals</b><i><span class="vchk"></span>IBM SkillsBuild</i></span>
+            </a>
+            <a class="cert" href="https://www.credly.com/badges/10412b9e-7093-456a-84ae-1b35c42650a3/public_url" data-group="AI &amp; Innovation" data-verify="Credly" target="_blank" rel="noopener">
+                <span class="cert-img"><img src="media/certificates/badges/design-thinking-practitioner.png" alt="Enterprise Design Thinking Practitioner" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>Enterprise Design Thinking Practitioner</b><i><span class="vchk"></span>IBM SkillsBuild</i></span>
+            </a>
+            <a class="cert" href="https://www.credly.com/badges/6d4820b9-a32f-4f8d-9391-279236d43ee0/public_url" data-group="AI &amp; Innovation" data-verify="Credly" target="_blank" rel="noopener">
+                <span class="cert-img"><img src="media/certificates/badges/garage-foundation.png" alt="IBM Garage Foundation" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>IBM Garage Foundation</b><i><span class="vchk"></span>IBM</i></span>
+            </a>
+            <a class="cert" href="https://www.credly.com/badges/30412fa2-65e3-4d0b-90c7-9b09f47dc850/public_url" data-group="AI &amp; Innovation" data-verify="Credly" target="_blank" rel="noopener">
+                <span class="cert-img"><img src="media/certificates/badges/garage-essentials.png" alt="IBM Garage Essentials" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>IBM Garage Essentials</b><i><span class="vchk"></span>IBM</i></span>
+            </a>
+            <a class="cert" href="https://www.credly.com/badges/eb513163-4682-4619-b15e-8106571275de/public_url" data-group="AI &amp; Innovation" data-verify="Credly" target="_blank" rel="noopener">
+                <span class="cert-img"><img src="media/certificates/badges/growth-behaviors.png" alt="IBM Growth Behaviors" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>IBM Growth Behaviors</b><i><span class="vchk"></span>IBM</i></span>
+            </a>
+            <a class="cert" href="media/certificates/cisco%20zertifikate1/Black%20Belt%20AI%20Fundamentals%20Pre-Sales.png" data-group="Cisco Black Belt">
+                <span class="cert-img doc"><img src="media/certificates/cisco%20zertifikate1/Black%20Belt%20AI%20Fundamentals%20Pre-Sales.png" alt="Black Belt AI Fundamentals Pre-Sales" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>Black Belt AI Fundamentals Pre-Sales</b><i>Cisco</i></span>
+            </a>
+            <a class="cert" href="media/certificates/cisco%20zertifikate1/Black%20Belt%20Data%20Center%20Compute%20Sales%202.png" data-group="Cisco Black Belt">
+                <span class="cert-img doc"><img src="media/certificates/cisco%20zertifikate1/Black%20Belt%20Data%20Center%20Compute%20Sales%202.png" alt="Black Belt Data Center Compute Sales" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>Black Belt Data Center Compute Sales</b><i>Cisco</i></span>
+            </a>
+            <a class="cert" href="media/certificates/cisco%20zertifikate1/Black%20Belt%20Data%20Center%20Networking%20Sales.png" data-group="Cisco Black Belt">
+                <span class="cert-img doc"><img src="media/certificates/cisco%20zertifikate1/Black%20Belt%20Data%20Center%20Networking%20Sales.png" alt="Black Belt Data Center Networking Sales" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>Black Belt Data Center Networking Sales</b><i>Cisco</i></span>
+            </a>
+            <a class="cert" href="media/certificates/cisco%20zertifikate1/Black%20Belt%20Devices%20Presales%20Stage%201.pdf" data-group="Cisco Black Belt" target="_blank" rel="noopener">
+                <span class="cert-img doc"><img src="media/certificates/badges/cisco-devices-presales.jpg" alt="Black Belt Devices Presales Stage 1" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>Black Belt Devices Presales Stage 1</b><i>Cisco</i></span>
+            </a>
+            <a class="cert" href="https://www.udemy.com/certificate/UC-ffc335f8-ff0f-4e59-835a-f822d4221310/" data-group="Business &amp; Quality" data-verify="Udemy" target="_blank" rel="noopener">
+                <span class="cert-img doc"><img src="media/certificates/badges/mba.jpg" alt="An Entire MBA in 1 Course" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>An Entire MBA in 1 Course</b><i><span class="vchk"></span>Udemy</i></span>
+            </a>
+            <a class="cert" href="media/certificates/qmcertificates/QMB_Saa_Peters_Nicolas_ZE_EN.pdf" data-group="Business &amp; Quality" target="_blank" rel="noopener">
+                <span class="cert-img doc"><img src="media/certificates/badges/qmb.jpg" alt="Quality Management Representative (QMR-T&Uuml;V)" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>Quality Management Representative (QMR-T&Uuml;V)</b><i>T&Uuml;V S&Uuml;D Akademie</i></span>
+            </a>
+            <a class="cert" href="media/certificates/qmcertificates/QMF_Saa_Peters_Nicolas_ZE_EN.pdf" data-group="Business &amp; Quality" target="_blank" rel="noopener">
+                <span class="cert-img doc"><img src="media/certificates/badges/qmf.jpg" alt="Quality Management Specialist (QMS-T&Uuml;V)" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>Quality Management Specialist (QMS-T&Uuml;V)</b><i>T&Uuml;V S&Uuml;D Akademie</i></span>
+            </a>
+            <a class="cert" href="media/certificates/qmcertificates/Auditgarant_Zertifikat_Nicolas_Peters%20Saa%20alle.pdf" data-group="Business &amp; Quality" target="_blank" rel="noopener">
+                <span class="cert-img doc"><img src="media/certificates/badges/auditgarant.jpg" alt="Auditgarant: medical device regulatory courses" loading="lazy" draggable="false"></span>
+                <span class="cert-cap"><b>Auditgarant: medical device regulatory courses</b><i>Johner Institut</i></span>
+            </a>
         </div>
-        <div class="deck-group fade">
-            <div class="deck-head"><span class="idx">03</span><h3>Cisco Black Belt</h3><span class="cnt">4 certificates</span></div>
-            <div class="deck" data-deck>
-                <a class="card" href="media/certificates/cisco%20zertifikate1/Black%20Belt%20AI%20Fundamentals%20Pre-Sales.png" data-lightbox="Black Belt AI Fundamentals Pre-Sales">
-                    <div class="card-media"><img src="media/certificates/cisco%20zertifikate1/Black%20Belt%20AI%20Fundamentals%20Pre-Sales.png" alt="Black Belt AI Fundamentals Pre-Sales" loading="lazy"></div>
-                    <div class="card-info"><h4>Black Belt AI Fundamentals Pre-Sales</h4><div class="iss">Cisco</div><span class="card-act">View certificate &nearr;</span></div>
-                </a>
-                <a class="card" href="media/certificates/cisco%20zertifikate1/Black%20Belt%20Data%20Center%20Compute%20Sales%202.png" data-lightbox="Black Belt Data Center Compute Sales">
-                    <div class="card-media"><img src="media/certificates/cisco%20zertifikate1/Black%20Belt%20Data%20Center%20Compute%20Sales%202.png" alt="Black Belt Data Center Compute Sales" loading="lazy"></div>
-                    <div class="card-info"><h4>Black Belt Data Center Compute Sales</h4><div class="iss">Cisco</div><span class="card-act">View certificate &nearr;</span></div>
-                </a>
-                <a class="card" href="media/certificates/cisco%20zertifikate1/Black%20Belt%20Data%20Center%20Networking%20Sales.png" data-lightbox="Black Belt Data Center Networking Sales">
-                    <div class="card-media"><img src="media/certificates/cisco%20zertifikate1/Black%20Belt%20Data%20Center%20Networking%20Sales.png" alt="Black Belt Data Center Networking Sales" loading="lazy"></div>
-                    <div class="card-info"><h4>Black Belt Data Center Networking Sales</h4><div class="iss">Cisco</div><span class="card-act">View certificate &nearr;</span></div>
-                </a>
-                <a class="card" href="media/certificates/cisco%20zertifikate1/Black%20Belt%20Devices%20Presales%20Stage%201.pdf" target="_blank" rel="noopener">
-                    <div class="card-media doc"><img src="media/certificates/badges/cisco-devices-presales.jpg" alt="Black Belt Devices Presales Stage 1" loading="lazy"></div>
-                    <div class="card-info"><h4>Black Belt Devices Presales Stage 1</h4><div class="iss">Cisco</div><span class="card-act">View certificate (PDF) &nearr;</span></div>
-                </a>
-            </div>
-            <div class="deck-nav"><button type="button" data-prev aria-label="Previous certificate"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button><span class="deck-pos" aria-live="polite"></span><button type="button" data-next aria-label="Next certificate"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
-        </div>
-        <div class="deck-group fade">
-            <div class="deck-head"><span class="idx">04</span><h3>Business &amp; Quality</h3><span class="cnt">4 &middot; 1 verified</span></div>
-            <div class="deck" data-deck>
-                <a class="card" href="https://www.udemy.com/certificate/UC-ffc335f8-ff0f-4e59-835a-f822d4221310/" target="_blank" rel="noopener">
-                    <div class="card-media doc"><img src="media/certificates/badges/mba.jpg" alt="An Entire MBA in 1 Course" loading="lazy"></div>
-                    <div class="card-info"><h4>An Entire MBA in 1 Course</h4><div class="iss">Udemy</div><span class="card-act"><span class="vchk"></span>Verify on Udemy &nearr;</span></div>
-                </a>
-                <a class="card" href="media/certificates/qmcertificates/QMB_Saa_Peters_Nicolas_ZE_EN.pdf" target="_blank" rel="noopener">
-                    <div class="card-media doc"><img src="media/certificates/badges/qmb.jpg" alt="Quality Management Representative (QMR-T&Uuml;V)" loading="lazy"></div>
-                    <div class="card-info"><h4>Quality Management Representative (QMR-T&Uuml;V)</h4><div class="iss">T&Uuml;V S&Uuml;D Akademie</div><span class="card-act">View certificate (PDF) &nearr;</span></div>
-                </a>
-                <a class="card" href="media/certificates/qmcertificates/QMF_Saa_Peters_Nicolas_ZE_EN.pdf" target="_blank" rel="noopener">
-                    <div class="card-media doc"><img src="media/certificates/badges/qmf.jpg" alt="Quality Management Specialist (QMS-T&Uuml;V)" loading="lazy"></div>
-                    <div class="card-info"><h4>Quality Management Specialist (QMS-T&Uuml;V)</h4><div class="iss">T&Uuml;V S&Uuml;D Akademie</div><span class="card-act">View certificate (PDF) &nearr;</span></div>
-                </a>
-                <a class="card" href="media/certificates/qmcertificates/Auditgarant_Zertifikat_Nicolas_Peters%20Saa%20alle.pdf" target="_blank" rel="noopener">
-                    <div class="card-media doc"><img src="media/certificates/badges/auditgarant.jpg" alt="Auditgarant: medical device regulatory courses" loading="lazy"></div>
-                    <div class="card-info"><h4>Auditgarant: medical device regulatory courses</h4><div class="iss">Johner Institut</div><span class="card-act">View certificate (PDF) &nearr;</span></div>
-                </a>
-            </div>
-            <div class="deck-nav"><button type="button" data-prev aria-label="Previous certificate"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button><span class="deck-pos" aria-live="polite"></span><button type="button" data-next aria-label="Next certificate"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
-        </div>
-        </div>
+        <p class="cert-empty" hidden>No certificate matches that search.</p>
     </div>
 </section>
 
@@ -1052,14 +1121,21 @@
 </div><!-- /after-hero -->
 
 <!-- Lightbox -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
-    <div class="lightbox-inner">
-        <img id="lightbox-img" src="" alt="">
-        <p class="lightbox-title" id="lightbox-title"></p>
-        <div class="lightbox-actions"><a id="lightbox-pdf" href="#" target="_blank" style="display:none">Download PDF</a></div>
+<dialog class="cert-modal" id="cert-modal" aria-labelledby="cm-title">
+    <div class="cm-media" id="cm-media"><img id="cm-img" src="" alt=""></div>
+    <div class="cm-body">
+        <button type="button" class="cm-close" data-cm-close aria-label="Close">&times;</button>
+        <span class="cm-group" id="cm-group"></span>
+        <h3 id="cm-title"></h3>
+        <p class="cm-iss" id="cm-iss"></p>
+        <dl class="cm-meta">
+            <div><dt>Verification</dt><dd id="cm-ver"></dd></div>
+            <div><dt>Format</dt><dd id="cm-fmt"></dd></div>
+        </dl>
+        <a class="cm-link" id="cm-link" href="#" target="_blank" rel="noopener"></a>
+        <div class="cm-nav"><button type="button" data-cm-prev aria-label="Previous certificate"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button><span class="cm-pos" id="cm-pos" aria-live="polite"></span><button type="button" data-cm-next aria-label="Next certificate"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
     </div>
-</div>
+</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
@@ -1206,23 +1282,13 @@ if (!reduced) {
 })();
 
 // =========================================================
-// EXPERIENCE: pinned horizontal scroll (desktop only)
+// QUANTUM: slow parallax on the background (desktop only)
 // =========================================================
 if (!reduced) {
-    gsap.matchMedia().add('(min-width: 769px)', () => {
-        const track = document.getElementById('exp-track');
-        const dist = () => track.scrollWidth - window.innerWidth;
-        gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#experience .exp-viewport', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 1 } });
-    });
     gsap.matchMedia().add('(min-width: 769px)', () => {
         gsap.fromTo('#quantum .media', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '#quantum', start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 }
-
-// =========================================================
-// MARQUEE: duplicate content for a seamless loop
-// =========================================================
-(function () { const t = document.getElementById('marquee-track'); t.innerHTML += t.innerHTML; })();
 
 // =========================================================
 // VIDEO SLOT: reveal video only if the file actually loads
@@ -1380,70 +1446,245 @@ if (!reduced) {
 })();
 
 // =========================================================
-// CERTIFICATES: stacked decks, one per group
+// EXPERIENCE: elastic accordion
 // =========================================================
-document.querySelectorAll('[data-deck]').forEach(deck => {
-    const cards = [...deck.querySelectorAll('.card')];
-    const group = deck.closest('.deck-group');
-    const pos = group.querySelector('.deck-pos');
-    let order = cards.map((_, i) => i), busy = false, swiped = false;
-    const layout = () => {
-        order.forEach((ci, d) => {
-            const c = cards[ci];
-            c.style.setProperty('--d', Math.min(d, 3));
-            c.classList.toggle('top', d === 0);
-            c.classList.toggle('back', d > 0);
-            c.classList.toggle('hidden', d > 3);
-            c.tabIndex = d === 0 ? 0 : -1;
-            c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+(() => {
+    const cards = [...document.querySelectorAll('#exp-gallery .exp-card')];
+    const hover = window.matchMedia('(hover: hover) and (min-width: 769px)');
+    const open = c => cards.forEach(k => {
+        const on = k === c;
+        k.classList.toggle('active', on);
+        k.setAttribute('aria-expanded', on);
+        k.querySelector('.exp-body').inert = !on;
+    });
+    cards.forEach((c, i) => {
+        c.addEventListener('mouseenter', () => { if (hover.matches) open(c); });
+        c.addEventListener('click', () => open(c));
+        c.addEventListener('focus', () => open(c));
+        c.addEventListener('keydown', e => {
+            if (e.target !== c) return;
+            const step = /Right|Down/.test(e.key) ? 1 : /Left|Up/.test(e.key) ? -1 : 0;
+            if (!step) return;
+            e.preventDefault();
+            cards[(i + step + cards.length) % cards.length].focus();
         });
-        pos.textContent = (order[0] + 1) + ' / ' + cards.length;
-    };
-    const next = () => {
-        if (busy) return;
-        busy = true;
-        const top = cards[order[0]];
-        top.classList.add('out');
-        setTimeout(() => { order.push(order.shift()); top.classList.remove('out'); layout(); busy = false; }, reduced ? 0 : 260);
-    };
-    const prev = () => { order.unshift(order.pop()); layout(); };
-    group.querySelector('[data-next]').addEventListener('click', next);
-    group.querySelector('[data-prev]').addEventListener('click', prev);
-    cards.forEach(c => c.addEventListener('click', e => {
-        if (swiped) { e.preventDefault(); return; }
-        const d = order.indexOf(cards.indexOf(c));
-        if (d > 0) { e.preventDefault(); order = order.slice(d).concat(order.slice(0, d)); layout(); return; }
-        if (c.dataset.lightbox) { e.preventDefault(); openLightbox(c.getAttribute('href'), null, c.dataset.lightbox); }
-    }));
-    // swipe left/right on touch screens
-    let x0 = null, y0 = null;
-    deck.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; swiped = false; }, { passive: true });
-    deck.addEventListener('touchend', e => {
-        if (x0 === null) return;
-        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; dx < 0 ? next() : prev(); setTimeout(() => { swiped = false; }, 400); }
-        x0 = null;
-    }, { passive: true });
-    layout();
-});
+    });
+    open(cards.find(c => c.classList.contains('active')) || cards[0]);
+})();
 
 // =========================================================
-// LIGHTBOX
+// CERTIFICATES: curved reel, quiet search, detail view
 // =========================================================
-function openLightbox(imgSrc, pdfSrc, title) {
-    document.getElementById('lightbox-img').src = imgSrc;
-    document.getElementById('lightbox-title').textContent = title;
-    const pdf = document.getElementById('lightbox-pdf');
-    if (pdfSrc) { pdf.href = pdfSrc; pdf.style.display = 'inline'; } else pdf.style.display = 'none';
-    document.getElementById('lightbox').classList.add('open');
-    if (lenis) lenis.stop(); else document.body.style.overflow = 'hidden';
-}
-function closeLightbox(e) {
-    if (e && e.target && e.target !== document.getElementById('lightbox') && !e.target.classList.contains('lightbox-close')) return;
-    document.getElementById('lightbox').classList.remove('open');
-    if (lenis) lenis.start(); else document.body.style.overflow = '';
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+(() => {
+    const reel = document.querySelector('[data-reel]');
+    if (!reel) return;
+    const track = reel.querySelector('.cert-track');
+    const empty = reel.querySelector('.cert-empty');
+    const modal = document.getElementById('cert-modal');
+    const $ = id => document.getElementById(id);
+    const fold = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const data = [...track.querySelectorAll('.cert')].map((el, i) => {
+        el.dataset.i = i;
+        el.draggable = false;
+        const d = {
+            el, href: el.getAttribute('href'),
+            title: el.querySelector('b').textContent,
+            issuer: el.querySelector('i').textContent,
+            group: el.dataset.group, verify: el.dataset.verify || '',
+            img: el.querySelector('img').getAttribute('src'),
+            doc: el.querySelector('.cert-img').classList.contains('doc')
+        };
+        d.text = fold([d.title, d.issuer, d.group, d.verify].join(' '));
+        return d;
+    });
+    reel.classList.add('is-live');
+
+    const SPEED = reduced ? 0 : 28;   // drift in px per second
+    const CURVE = 36;                 // tilt in degrees at the edges
+    const GAP = 22;
+    let visible = data, tiles = [], loop = true;
+    let W = 0, tileW = 0, step = 0, span = 0;
+    let offset = 0, vel = SPEED, target = null;
+    let drag = null, dragEnd = 0, hover = false, focused = false, paused = false;
+
+    // distance of tile i's centre from the reel's centre
+    const relOf = i => loop
+        ? ((i * step - offset + span / 2) % span + span) % span - span / 2
+        : (i - (tiles.length - 1) / 2) * step;
+
+    const place = () => {
+        // on narrow screens the curve is spread over a wider virtual stage so it stays gentle
+        const half = W / 2, bend = Math.max(half, step * 1.7);
+        tiles.forEach((t, i) => {
+            const rel = relOf(i), u = rel / bend, a = Math.max(-1.3, Math.min(1.3, u));
+            const fade = Math.min(1, Math.max(0, (Math.abs(u) - .72) / .4));
+            t.el.style.transform = `translate3d(${(half + rel - tileW / 2).toFixed(1)}px,0,${(a * a * 150).toFixed(1)}px) rotateY(${(a * CURVE).toFixed(2)}deg)`;
+            t.el.style.opacity = (1 - fade * fade * (3 - 2 * fade)).toFixed(3);
+            t.el.style.zIndex = 100 - Math.round(Math.abs(a) * 50);
+        });
+    };
+
+    // lay out the visible set; clone it until the ring is wider than the reel
+    const build = () => {
+        track.querySelectorAll('.is-clone').forEach(c => c.remove());
+        data.forEach(d => d.el.classList.toggle('off', !visible.includes(d)));
+        W = reel.clientWidth;
+        tileW = parseFloat(getComputedStyle(reel).getPropertyValue('--tile-w')) || 230;
+        step = tileW + GAP;
+        tiles = visible.map(d => ({ el: d.el, d }));
+        // the full set always streams; a search result that fits on screen sits still, centred
+        loop = visible === data || visible.length * step > W * 1.1;
+        if (loop) {
+            let copies = 1;
+            while (visible.length * step * copies < W + step * 2) copies++;
+            for (let c = 1; c < copies; c++) visible.forEach(d => {
+                const k = d.el.cloneNode(true);
+                k.classList.add('is-clone');
+                k.setAttribute('aria-hidden', 'true');
+                k.tabIndex = -1;
+                track.appendChild(k);
+                tiles.push({ el: k, d });
+            });
+        }
+        span = tiles.length * step;
+        empty.hidden = visible.length > 0;
+        place();
+    };
+
+    let running = false, inView = false, last = 0;
+    const tick = now => {
+        if (!inView) { running = false; return; }
+        const dt = Math.min(.05, (now - last) / 1000); last = now;
+        if (loop && !drag) {
+            if (target !== null) {
+                const diff = target - offset;
+                offset += diff * Math.min(1, dt * 7);
+                if (Math.abs(diff) < .5) { offset = target; target = null; vel = 0; }
+            } else {
+                const base = hover || focused || paused ? 0 : SPEED;
+                vel += (base - vel) * Math.min(1, dt * 2.5);
+                offset += vel * dt;
+            }
+        }
+        place();
+        requestAnimationFrame(tick);
+    };
+    const start = () => { if (running) return; running = true; last = performance.now(); requestAnimationFrame(tick); };
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) start(); }).observe(reel);
+    } else { inView = true; start(); }
+
+    // drag, swipe and horizontal wheel
+    reel.addEventListener('pointerdown', e => {
+        if (!loop || e.button !== 0) return;
+        drag = { x: e.clientX, last: e.clientX, t: performance.now(), v: 0, moved: false };
+    });
+    reel.addEventListener('pointermove', e => {
+        if (e.pointerType === 'mouse') hover = true;
+        if (!drag) return;
+        if (!drag.moved) {
+            if (Math.abs(e.clientX - drag.x) < 6) return;
+            drag.moved = true; target = null;
+            reel.classList.add('dragging');
+            reel.setPointerCapture(e.pointerId);
+        }
+        const now = performance.now(), dx = e.clientX - drag.last;
+        offset -= dx;
+        drag.v = -dx / Math.max(8, now - drag.t) * 1000;
+        drag.t = now; drag.last = e.clientX;
+    });
+    const release = () => {
+        if (!drag) return;
+        if (drag.moved) { vel = Math.max(-2400, Math.min(2400, drag.v)); dragEnd = performance.now(); }
+        drag = null;
+        reel.classList.remove('dragging');
+    };
+    reel.addEventListener('pointerup', release);
+    reel.addEventListener('pointercancel', release);
+    reel.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hover = false; });
+    reel.addEventListener('wheel', e => {
+        if (!loop || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        offset += e.deltaX; target = null; vel = 0;
+    }, { passive: false });
+    // the browser scrolls overflow:hidden boxes to reveal focused tiles; we move the ring instead
+    reel.addEventListener('scroll', () => { reel.scrollLeft = 0; });
+    track.addEventListener('focusin', e => {
+        focused = true;
+        const i = tiles.findIndex(t => t.el === e.target);
+        if (loop && i >= 0) target = offset + relOf(i);
+    });
+    track.addEventListener('focusout', () => { focused = false; });
+
+    // detail view
+    let cur = null;
+    const show = d => {
+        cur = d;
+        const img = $('cm-img');
+        img.src = d.img; img.alt = d.title;
+        $('cm-media').classList.toggle('doc', d.doc);
+        $('cm-group').textContent = d.group;
+        $('cm-title').textContent = d.title;
+        $('cm-iss').textContent = 'Issued by ' + d.issuer;
+        const pdf = /\.pdf$/i.test(d.href), web = /^https?:/.test(d.href);
+        const ver = $('cm-ver');
+        ver.innerHTML = d.verify ? '<span class="vchk"></span>' : '';
+        ver.append(d.verify ? 'Public record on ' + d.verify : 'Copy hosted on this site');
+        $('cm-fmt').textContent = d.verify === 'Credly' ? 'Digital badge' : web ? 'Online certificate' : pdf ? 'PDF certificate' : 'Image certificate';
+        const link = $('cm-link');
+        link.href = d.href;
+        link.textContent = (d.verify ? 'Verify on ' + d.verify : pdf ? 'Open PDF' : 'Open full size') + ' ↗';
+        $('cm-pos').textContent = (visible.indexOf(d) + 1) + ' / ' + visible.length;
+    };
+    const open = d => {
+        show(d);
+        if (!modal.open) { modal.showModal(); paused = true; if (lenis) lenis.stop(); }
+    };
+    const stepModal = n => { const i = visible.indexOf(cur); show(visible[(i + n + visible.length) % visible.length]); };
+    modal.addEventListener('close', () => { paused = false; if (lenis) lenis.start(); });
+    modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-cm-close]')) modal.close(); });
+    modal.querySelector('[data-cm-prev]').addEventListener('click', () => stepModal(-1));
+    modal.querySelector('[data-cm-next]').addEventListener('click', () => stepModal(1));
+    modal.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') stepModal(1);
+        else if (e.key === 'ArrowLeft') stepModal(-1);
+    });
+    track.addEventListener('click', e => {
+        const el = e.target.closest('.cert');
+        if (!el || !modal.showModal) return;
+        e.preventDefault();
+        if (performance.now() - dragEnd < 120) return;
+        open(data[+el.dataset.i]);
+    });
+
+    // search: a magnifier that unfolds into a single underlined field
+    const box = reel.closest('section').querySelector('.cert-search');
+    const q = box.querySelector('input'), toggle = box.querySelector('.cs-toggle'), count = box.querySelector('.cs-count');
+    const setOpen = on => {
+        box.classList.toggle('open', on);
+        toggle.setAttribute('aria-expanded', on);
+        q.tabIndex = on ? 0 : -1;
+        if (on) q.focus();
+    };
+    const filter = () => {
+        const terms = fold(q.value).trim().split(/\s+/).filter(Boolean);
+        visible = terms.length ? data.filter(d => terms.every(t => d.text.includes(t))) : data;
+        count.textContent = terms.length ? visible.length + '/' + data.length : '';
+        offset = 0; target = null; vel = 0;
+        build();
+    };
+    toggle.addEventListener('click', () => box.classList.contains('open') && !q.value ? setOpen(false) : setOpen(true));
+    q.addEventListener('input', filter);
+    q.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { e.preventDefault(); q.value = ''; filter(); setOpen(false); toggle.focus(); }
+        else if (e.key === 'Enter' && visible.length) { e.preventDefault(); open(visible[0]); }
+    });
+    box.addEventListener('focusout', e => { if (!q.value && !box.contains(e.relatedTarget)) setOpen(false); });
+
+    let rs = 0;
+    window.addEventListener('resize', () => { cancelAnimationFrame(rs); rs = requestAnimationFrame(build); });
+    build();
+})();
 
 ScrollTrigger.sort();
 window.addEventListener('load', () => ScrollTrigger.refresh());
@@ -1454,7 +1695,7 @@ window.addEventListener('load', () => ScrollTrigger.refresh());
 // =========================================================
 import { ShaderMount, liquidMetalFragmentShader } from 'https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.82/+esm';
 
-const LM_BUTTONS = '.nav-cta, .hero-meta .cta, .pill, .btn, .deck-nav button, .lightbox-close, .cs-toggle, .cm-close, .cm-link, .cm-nav button';
+const LM_BUTTONS = '.nav-cta, .hero-meta .cta, .pill, .btn, .exp-cta, .deck-nav button, .lightbox-close, .cs-toggle, .cm-close, .cm-link, .cm-nav button';
 const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IDLE = still ? 0 : 0.6, HOVER = 1, BURST = 2.4;
 
