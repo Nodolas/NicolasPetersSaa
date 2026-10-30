@@ -34,7 +34,7 @@ In order from top to bottom:
 4. **About.** The text reveals word by word as you scroll, next to the portrait. Four stats count up.
 5. **IBM Quantum.** A full-screen section over an animated qubit-lattice canvas, or over a video if `media/video/quantum-chip.mp4` exists. The three pills are tabs: clicking one swaps the headline, text and Credly link above them.
 6. **Experience.** Pinned horizontal scroll on desktop, stacked cards on mobile.
-7. **Certifications** are grouped into four stacks of cards (Quantum, AI & Innovation, Cisco Black Belt, Business & Quality). The arrows, a swipe, or a click on a card peeking out behind flips through a stack. Clicking the top card opens its verification page on Credly or Udemy, or the PDF when there is none.
+7. **Certifications** stream past in one curved, endless row: tiles bend toward the viewer at the edges, sit flat in the middle and fade out at the sides. The row pauses on hover and can be dragged, swiped or scrolled sideways with a trackpad. Clicking a certificate opens a detail view with its group, issuer, how it can be verified, and a link to the Credly or Udemy record, or to the PDF or image when there is none. The arrows in the detail view step through the certificates. A small magnifier above the row opens a search field that filters by title, issuer or group. Enter opens the first match and Esc clears the search.
 8. **Skills, Freelance, Currently building.** Each section header rule ends in a tiny circuit glyph: an H gate, a qubit and a measurement.
 9. **Contact** and footer.
 
@@ -60,21 +60,21 @@ All content lives in `index.html`. Search for these to find each part:
 | Experience cards | `class="exp-card` |
 | Skills | `<!-- ============ SKILLS` |
 | Freelance cards | `class="fl-card` |
-| Certificate stacks | `class="deck-group` |
+| Certificates | `data-reel` |
 | "Currently building" rows | `class="now-row` |
 | Email and social links | `mailto:` / `linkedin.com` / `github.com/Nodolas` |
 | Accent colour | `--accent:` in `:root`, plus `154,216,255` and `#9ad8ff` in the canvas code |
 
-**Add a certificate.** Save its picture in `media/certificates/badges/` (for Credly badges, the badge image; for a PDF, a screenshot of the first page). Then copy a card inside the right `<div class="deck" data-deck>`:
+**Add a certificate.** Save its picture in `media/certificates/badges/` (for Credly badges, the badge image; for a PDF, a screenshot of the first page). Then add a tile inside `<div class="cert-track">`:
 
 ```html
-<a class="card" href="https://www.credly.com/badges/<id>/public_url" target="_blank" rel="noopener">
-    <div class="card-media"><img src="media/certificates/badges/name.png" alt="Title" loading="lazy"></div>
-    <div class="card-info"><h4>Title</h4><div class="iss">Issuer</div><span class="card-act"><span class="vchk"></span>Verify on Credly &nearr;</span></div>
+<a class="cert" href="https://www.credly.com/badges/<id>/public_url" data-group="Quantum" data-verify="Credly" target="_blank" rel="noopener">
+    <span class="cert-img"><img src="media/certificates/badges/name.png" alt="Title" loading="lazy" draggable="false"></span>
+    <span class="cert-cap"><b>Title</b><i><span class="vchk"></span>Issuer</i></span>
 </a>
 ```
 
-No verification link? Point `href` at the PDF and use `View certificate (PDF) &nearr;` as the action text without the `vchk` check mark. Add `doc` to `card-media` for certificate-page images so they get a paper shadow. Update the count in that group's `deck-head`. The stack, counter and arrows set themselves up.
+`data-group` is the category shown in the detail view, and search matches it too. `data-verify` names the site holding the public record (`Credly`, `Udemy`). With no public record, leave out `data-verify` and the `vchk` check mark, and point `href` at the PDF or image. Add `doc` to `cert-img` for certificate-page images so they get a paper shadow. The row, search and detail view pick the tile up on their own. Also add the certificate to `hasCredential` in the JSON-LD and to `llms.txt`.
 
 **Mark a project as done.** In "Currently building", change `class="status"` to `class="status done"` and the text to `Complete`.
 
