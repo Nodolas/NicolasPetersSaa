@@ -2,7 +2,7 @@
 
 **Live:** https://nodolas.github.io/NicolasPetersSaa/
 
-A single-file, scroll-driven portfolio with a white, quantum-inspired look. Black and white with one light-blue accent (`#9ad8ff`), Anton headlines, and IBM Plex Sans body text. Smooth scrolling comes from Lenis and GSAP ScrollTrigger, loaded from a CDN. There is no build step.
+A single-file, scroll-driven portfolio with a white, quantum-inspired look. Black and white with one light-blue accent (`#9ad8ff`), IBM Plex Sans Condensed headlines, and IBM Plex Sans body text. Smooth scrolling comes from Lenis and GSAP ScrollTrigger, loaded from a CDN. There is no build step.
 
 ---
 
