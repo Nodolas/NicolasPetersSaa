@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#121214">
     <title>Nicolas Peters Saa | Innovation, AI & Quantum</title>
 
     <!-- SEO -->
@@ -290,19 +291,19 @@
            TOKENS — white, black, one light-blue accent
            ========================================================= */
         :root {
-            --bg: #ffffff;
-            --bg-2: #f5f5f2;
-            --bg-rgb: 255,255,255;        /* --bg as r,g,b for translucent panels */
-            --bg-2-rgb: 245,245,242;
-            --ink: #0f0f10;
-            --ink-rgb: 15,15,16;
-            --dark: #0f0f10;              /* black sections (contact, footer, loader) and text on light-blue fills */
-            --hl: var(--accent);          /* highlighter bar behind words */
-            --ink-2: #55555c;
-            --ink-3: #9a9aa3;
-            --line: #e4e4e8;
+            --bg: #121214;
+            --bg-2: #1a1a1e;
+            --bg-rgb: 18,18,20;        /* --bg as r,g,b for translucent panels */
+            --bg-2-rgb: 26,26,30;
+            --ink: #f1f1f3;
+            --ink-rgb: 241,241,243;
+            --dark: #050506;           /* black sections (contact, footer, loader) and text on light-blue fills */
+            --hl: rgba(26,143,227,.55); /* highlighter bar behind words */
+            --ink-2: #d4d4da;
+            --ink-3: #9e9ea8;
+            --line: #2c2c31;
             --accent: #9ad8ff;
-            --accent-deep: #1a8fe3;
+            --accent-deep: #4fb3f5;
             --display: 'IBM Plex Sans Condensed', 'IBM Plex Sans', 'Arial Narrow', sans-serif;
             --display-w: 500;
             --font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -310,6 +311,8 @@
             --max: 2400px; /* content lines up with the nav's edges up to this width */
             --ease: cubic-bezier(0.2, 0, 0, 1);
             --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --glyph: invert(1) hue-rotate(180deg); /* section-head circuit icon, drawn dark-on-white */
+            color-scheme: dark;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -428,12 +431,12 @@
         #quantum .media { position: absolute; inset: 0; }
         /* generated lattice: nodes power up on scroll, light up near the cursor, lit neighbours "entangle" */
         .q-lattice { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-        .qe { stroke: rgba(var(--ink-rgb),.12); stroke-width: 1; opacity: 0; transition: opacity .6s ease calc(var(--d) * 1ms), stroke .35s; }
+        .qe { stroke: rgba(var(--ink-rgb),.28); stroke-width: 1; opacity: 0; transition: opacity .6s ease calc(var(--d) * 1ms), stroke .35s; }
         .qe.ent { stroke: var(--accent-deep); stroke-width: 1.6; stroke-dasharray: 6 5; animation: ent-flow .9s linear infinite; }
         @keyframes ent-flow { to { stroke-dashoffset: -11; } }
         .qn { opacity: 0; transition: opacity .6s ease calc(var(--d) * 1ms); }
         .q-lattice.on .qe, .q-lattice.on .qn { opacity: 1; }
-        .qn .dot { fill: rgba(var(--ink-rgb),.28); transform-origin: center; transform-box: fill-box; transition: fill .3s, transform .35s var(--ease-out); }
+        .qn .dot { fill: rgba(var(--ink-rgb),.7); transform-origin: center; transform-box: fill-box; transition: fill .3s, transform .35s var(--ease-out); }
         .qn.q .dot { fill: var(--accent-deep); }
         .qn.lit .dot { fill: var(--accent-deep); transform: scale(1.9); }
         .ring { fill: none; stroke: var(--accent-deep); stroke-width: 1.2; animation: ring-pulse 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
@@ -739,19 +742,6 @@
             mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
         .lm-ring canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: inherit; }
         .lm-src { position: fixed; left: 0; top: 0; width: 260px; height: 80px; opacity: 0; pointer-events: none; z-index: -1; }
-        /* =========================================================
-           BACKGROUND PREVIEW THEMES (temporary: remove the unused ones once a colour is picked)
-           ========================================================= */
-        :root[data-theme="ice"] { --bg: #eef4f9; --bg-2: #e1eaf3; --bg-rgb: 238,244,249; --bg-2-rgb: 225,234,243; --ink: #0f1620; --ink-rgb: 15,22,32; --ink-2: #4d5866; --ink-3: #8794a4; --line: #d2dde8; }
-        :root[data-theme="fog"] { --bg: #e7e9ec; --bg-2: #dcdfe3; --bg-rgb: 231,233,236; --bg-2-rgb: 220,223,227; --ink: #121316; --ink-rgb: 18,19,22; --ink-2: #4d5057; --ink-3: #868a93; --line: #ccd0d6; }
-        :root[data-theme="midnight"] { --bg: #0b1220; --bg-2: #111b2d; --bg-rgb: 11,18,32; --bg-2-rgb: 17,27,45; --ink: #eaf2fb; --ink-rgb: 234,242,251; --ink-2: #a6b4c7; --ink-3: #6e7c91; --line: #203047; --dark: #04080f; --accent-deep: #4fb3f5; --hl: rgba(26,143,227,.55); color-scheme: dark; --glyph: invert(1) hue-rotate(180deg); }
-        :root[data-theme="ocean"] { --bg: #062029; --bg-2: #0b2a35; --bg-rgb: 6,32,41; --bg-2-rgb: 11,42,53; --ink: #e7f5fa; --ink-rgb: 231,245,250; --ink-2: #9fbcc7; --ink-3: #66838e; --line: #173b47; --dark: #02121a; --accent-deep: #5cc2f5; --hl: rgba(26,143,227,.55); color-scheme: dark; --glyph: invert(1) hue-rotate(180deg); }
-        :root[data-theme="graphite"] { --bg: #121214; --bg-2: #1a1a1e; --bg-rgb: 18,18,20; --bg-2-rgb: 26,26,30; --ink: #f1f1f3; --ink-rgb: 241,241,243; --ink-2: #a9a9b1; --ink-3: #71717a; --line: #2c2c31; --dark: #050506; --accent-deep: #4fb3f5; --hl: rgba(26,143,227,.55); color-scheme: dark; --glyph: invert(1) hue-rotate(180deg); }
-        .theme-picker { position: fixed; left: 16px; bottom: 16px; z-index: 900; display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; border-radius: 999px; background: rgba(var(--bg-rgb),.9); border: 1px solid var(--line); box-shadow: 0 10px 30px -12px rgba(0,0,0,.35); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
-        .theme-picker button { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1.5px solid var(--line); background: var(--sw); cursor: pointer; position: relative; }
-        .theme-picker button[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--accent); }
-        .theme-picker button::after { content: attr(data-name); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; padding: 4px 8px; border-radius: 6px; background: var(--dark); color: #fff; font-size: 10px; letter-spacing: .08em; opacity: 0; pointer-events: none; transition: opacity .2s; }
-        .theme-picker button:hover::after, .theme-picker button:focus-visible::after { opacity: 1; }
     </style>
     <noscript><style>.fade, #story .manifesto .wd { opacity: 1 !important; transform: none !important; } #loader { display: none; } .cert-search { display: none; }</style></noscript>
 </head>
@@ -1339,10 +1329,9 @@ if (!reduced) {
     let W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), t = 0, mx = 0.5, my = 0.5;
     const resize = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     resize(); window.addEventListener('resize', resize);
-    // line colour follows the theme's ink colour
+    // line colour follows the theme's ink colour (light on the dark background)
     const inkRGB = () => getComputedStyle(document.documentElement).getPropertyValue('--ink-rgb').trim() || '15,15,16';
-    let INK = inkRGB();
-    document.addEventListener('themechange', () => { INK = inkRGB(); });
+    const INK = inkRGB();
     window.addEventListener('mousemove', e => { mx = e.clientX / window.innerWidth; my = e.clientY / window.innerHeight; }, { passive: true });
     const orbs = Array.from({ length: 34 }, () => ({ a: Math.random() * Math.PI * 2, r: 0.7 + Math.random() * 0.9, s: 0.0015 + Math.random() * 0.003, tilt: Math.random() * Math.PI, sz: 1 + Math.random() * 2 }));
     function draw() {
@@ -1360,30 +1349,30 @@ if (!reduced) {
         ctx.lineWidth = 1;
         for (let i = -2; i <= 2; i++) {
             const y = cy + (i / 3) * R, rr = Math.sqrt(Math.max(0, R * R - (y - cy) ** 2));
-            ctx.strokeStyle = `rgba(${INK},${i === 0 ? 0.22 : 0.09})`;
+            ctx.strokeStyle = `rgba(${INK},${i === 0 ? 0.5 : 0.24})`;
             ctx.beginPath(); ctx.ellipse(cx, y, rr, rr * 0.28, 0, 0, Math.PI * 2); ctx.stroke();
         }
         for (let k = 0; k < 5; k++) {
             const ang = t * 0.5 + k * Math.PI / 5, rx = Math.abs(Math.cos(ang)) * R;
-            ctx.strokeStyle = `rgba(${INK},${0.06 + 0.12 * Math.abs(Math.sin(ang))})`;
+            ctx.strokeStyle = `rgba(${INK},${0.16 + 0.24 * Math.abs(Math.sin(ang))})`;
             ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(rx, 0.5), R, 0, 0, Math.PI * 2); ctx.stroke();
         }
-        ctx.strokeStyle = `rgba(${INK},0.3)`; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = `rgba(${INK},0.65)`; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
         // axis labels
-        ctx.fillStyle = `rgba(${INK},0.5)`; ctx.font = '500 11px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = `rgba(${INK},0.8)`; ctx.font = '500 11px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('|0⟩', cx, cy - R - 12); ctx.fillText('|1⟩', cx, cy + R + 20);
         // state vector
         const th = Math.PI / 3 + Math.sin(t * 0.8) * 0.28, ph = t * 1.1;
         const vx = cx + R * Math.sin(th) * Math.cos(ph), vy = cy - R * Math.cos(th) + R * 0.28 * Math.sin(th) * Math.sin(ph);
-        ctx.strokeStyle = `rgba(${INK},0.85)`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(vx, vy); ctx.stroke();
+        ctx.strokeStyle = `rgba(${INK},1)`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(vx, vy); ctx.stroke();
         ctx.fillStyle = 'rgba(154,216,255,0.35)'; ctx.beginPath(); ctx.arc(vx, vy, 16 + Math.sin(t * 4) * 3, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#9ad8ff'; ctx.beginPath(); ctx.arc(vx, vy, 7, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#0f0f10'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
         // orbiting particles
         orbs.forEach(o => {
             o.a += o.s;
             const px = cx + Math.cos(o.a) * R * o.r * 1.6, py = cy + Math.sin(o.a) * R * o.r * 0.5 * Math.cos(o.tilt) + Math.sin(o.a * 0.5) * 10;
-            ctx.fillStyle = `rgba(${INK},${0.12 + 0.28 * Math.abs(Math.sin(o.a))})`;
+            ctx.fillStyle = `rgba(${INK},${0.3 + 0.5 * Math.abs(Math.sin(o.a))})`;
             ctx.beginPath(); ctx.arc(px, py, o.sz, 0, Math.PI * 2); ctx.fill();
         });
     }
@@ -1751,21 +1740,6 @@ if (!reduced) {
 
 ScrollTrigger.sort();
 window.addEventListener('load', () => ScrollTrigger.refresh());
-</script>
-<!-- TEMPORARY background picker: remove once a colour is chosen -->
-<div class="theme-picker" role="group" aria-label="Preview background colour">Background <button type="button" data-theme="" data-name="Paper (current)" aria-label="Paper (current)" aria-pressed="false" style="--sw:#ffffff"></button><button type="button" data-theme="ice" data-name="Ice" aria-label="Ice" aria-pressed="false" style="--sw:#eef4f9"></button><button type="button" data-theme="fog" data-name="Fog" aria-label="Fog" aria-pressed="false" style="--sw:#e7e9ec"></button><button type="button" data-theme="midnight" data-name="Midnight" aria-label="Midnight" aria-pressed="false" style="--sw:#0b1220"></button><button type="button" data-theme="ocean" data-name="Deep ocean" aria-label="Deep ocean" aria-pressed="false" style="--sw:#062029"></button><button type="button" data-theme="graphite" data-name="Graphite" aria-label="Graphite" aria-pressed="false" style="--sw:#121214"></button></div>
-<script>
-(function () {
-    const root = document.documentElement, btns = document.querySelectorAll('.theme-picker button');
-    const apply = t => {
-        if (t) root.dataset.theme = t; else delete root.dataset.theme;
-        btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
-        localStorage.setItem('theme-preview', t);
-        document.dispatchEvent(new Event('themechange'));
-    };
-    btns.forEach(b => b.addEventListener('click', () => apply(b.dataset.theme)));
-    apply(localStorage.getItem('theme-preview') || '');
-})();
 </script>
 <script type="module">
 // =========================================================
