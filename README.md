@@ -32,7 +32,7 @@ In order from top to bottom:
 2. **Hero.** "NICOLAS" sits behind the cut-out portrait and "PETERS SAA" sits in front. An animated Bloch-sphere qubit is drawn on a canvas behind everything and follows the mouse slightly. The hero is sticky: on scroll the name lines drift apart, the photo shrinks, and the rest of the page slides up over it.
 3. **About.** The text reveals word by word as you scroll, next to the portrait. Four stats count up.
 4. **IBM Quantum.** A full-screen section over an animated qubit-lattice canvas, or over a video if `media/video/quantum-chip.mp4` exists. The three pills are tabs: clicking one swaps the headline, text and Credly link above them.
-5. **Experience.** Pinned horizontal scroll on desktop, stacked cards on mobile.
+5. **Experience.** An elastic accordion: the open role stretches into a dark card with a light-blue glow (date chip, title, company, text and a link), and the other roles fold into narrow rails with their logo, name and dates. On desktop, hovering a rail springs it open. Clicking or tabbing to one also works, and arrow keys move between roles. On phones the accordion stacks vertically and opens on tap. To use a photo as the open card's background, add `style="--img: url('media/...')"` to that `exp-card`.
 6. **Certifications** stream past in one curved, endless row: tiles bend toward the viewer at the edges, sit flat in the middle and fade out at the sides. The row pauses on hover and can be dragged, swiped or scrolled sideways with a trackpad. Clicking a certificate opens a detail view with its group, issuer, how it can be verified, and a link to the Credly or Udemy record, or to the PDF or image when there is none. The arrows in the detail view step through the certificates. A small magnifier above the row opens a search field that filters by title, issuer or group. Enter opens the first match and Esc clears the search.
 7. **Skills, Freelance, Currently building.** Each section header rule ends in a tiny circuit glyph: an H gate, a qubit and a measurement.
 8. **Contact** and footer.
@@ -55,7 +55,7 @@ All content lives in `index.html`. Search for these to find each part:
 | About text | `id="manifesto"` |
 | Stats | `class="stats"` |
 | IBM Quantum section | `<!-- ============ QUANTUM FEATURE` |
-| Experience cards | `class="exp-card` |
+| Experience roles | `class="exp-card` |
 | Skills | `<!-- ============ SKILLS` |
 | Freelance cards | `class="fl-card` |
 | Certificates | `data-reel` |

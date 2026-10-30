@@ -437,29 +437,43 @@
         .pill:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
 
         /* =========================================================
-           EXPERIENCE — pinned horizontal strip
+           EXPERIENCE — elastic accordion: the open role stretches, the rest fold into rails
            ========================================================= */
-        #experience { background: var(--bg); overflow: hidden; }
-        #experience .exp-head { padding: clamp(80px, 12vw, 160px) var(--gutter) 40px; max-width: 1500px; margin: 0 auto; }
-        .exp-viewport { height: 100vh; display: flex; align-items: center; }
-        .exp-track { display: flex; gap: 24px; padding: 0 var(--gutter); will-change: transform; }
-        .exp-card { flex: 0 0 auto; width: min(520px, 78vw); min-height: 56vh; border: 1.5px solid var(--ink); border-radius: 18px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; background: var(--bg); transition: box-shadow .35s; }
-        .exp-card:hover { box-shadow: 8px 8px 0 var(--accent); }
-        /* logo pinned under the top row, text pushed to the bottom, so every logo sits at the same height */
-        .exp-card > div:last-child { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
-        .exp-card > div:last-child .exp-title { margin-top: auto; padding-top: 22px; }
+        #experience { background: var(--bg); }
+        #experience .exp-head { padding: clamp(80px, 12vw, 160px) var(--gutter) clamp(30px, 4vw, 50px); max-width: 1500px; margin: 0 auto; }
+        .exp-gallery { --spring: cubic-bezier(.34, 1.36, .5, 1); display: flex; gap: 12px; height: clamp(520px, 72vh, 660px); max-width: 1500px; margin: 0 auto; padding: 0 var(--gutter) clamp(80px, 12vw, 160px); box-sizing: content-box; }
+        .exp-card { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border: 1.5px solid var(--ink); border-radius: 20px; background: var(--bg); color: var(--ink); cursor: pointer; transition: flex-grow .8s var(--spring), background-color .5s, box-shadow .35s; }
+        .exp-card:hover:not(.active) { background: var(--bg-2); }
+        .exp-card:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
+        .exp-card.active { flex-grow: 5.4; cursor: default; color: #fff; background-color: var(--ink); box-shadow: 8px 8px 0 var(--accent); }
+        /* the dark wash: a light-blue glow, plus a photo when the card sets --img */
+        .exp-card::before { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity .6s; pointer-events: none;
+            background: linear-gradient(0deg, rgba(15,15,16,.96) 0%, rgba(15,15,16,.72) 45%, rgba(15,15,16,.2) 100%), radial-gradient(90% 80% at 88% 8%, rgba(154,216,255,.42), transparent 60%), var(--img, none) center / cover; }
+        .exp-card.active::before { opacity: 1; }
+        /* folded rail */
+        .exp-rail { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px 0; transition: opacity .3s .25s; }
+        .exp-card.active .exp-rail { opacity: 0; transition-delay: 0s; pointer-events: none; }
+        .exp-mark { width: 52px; height: 52px; display: grid; place-items: center; padding: 8px; background: #fff; border: 1.5px solid var(--ink); border-radius: 14px; }
+        .exp-mark img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .exp-vt { writing-mode: vertical-rl; transform: rotate(180deg); margin-top: auto; display: flex; align-items: center; gap: 14px; white-space: nowrap; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+        .exp-vt b { font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: .01em; color: var(--ink); }
+        /* open body: fixed width so text never re-wraps while the card springs open */
+        .exp-body { position: absolute; inset: 0 auto 0 0; width: min(640px, 64vw); display: flex; flex-direction: column; justify-content: space-between; padding: 30px 34px 34px; opacity: 0; transform: translateX(-14px); transition: opacity .25s, transform .25s; }
+        .exp-card.active .exp-body { opacity: 1; transform: none; transition: opacity .5s .28s, transform .7s .28s var(--ease-out); }
         .exp-top { display: flex; justify-content: space-between; align-items: flex-start; }
-        .exp-top .label { display: inline-flex; align-items: center; gap: 8px; }
-        .exp-top .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--ink); animation: pulse 1.8s infinite; }
-        .exp-logo { display: inline-flex; align-items: center; justify-content: center; height: 84px; min-width: 84px; padding: 12px; margin-top: 40px; background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; }
-        .exp-logo img { display: block; height: 100%; width: auto; max-width: 180px; object-fit: contain; }
+        .exp-card.active .idx { color: rgba(255,255,255,.55); }
+        .exp-logo { display: inline-flex; align-items: center; justify-content: center; height: 76px; min-width: 76px; padding: 12px; background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; }
+        .exp-logo img { display: block; height: 100%; width: auto; max-width: 170px; object-fit: contain; }
         .exp-logo.wide { padding: 20px 22px; }
-        .exp-title { font-family: var(--display); text-transform: uppercase; font-weight: 400; line-height: .95; font-size: clamp(34px, 3.4vw, 54px); margin-top: 22px; }
-        .exp-co { color: var(--ink-2); font-size: 15px; margin-top: 10px; font-weight: 500; }
-        .exp-co a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
-        .exp-co a:hover, .exp-co a:focus-visible { color: var(--accent-deep); text-decoration-color: currentColor; }
-        .exp-desc { color: inherit; opacity: .78; font-size: 15px; margin-top: 26px; max-width: 46ch; }
-        .exp-end { flex: 0 0 auto; width: 30vw; }
+        .exp-text { display: flex; flex-direction: column; align-items: flex-start; }
+        .exp-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+        .exp-chip .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px rgba(154,216,255,.3); animation: pulse 1.8s infinite; }
+        .exp-title { font-family: var(--display); text-transform: uppercase; font-weight: 400; line-height: .95; font-size: clamp(36px, 3.6vw, 58px); margin-top: 18px; }
+        .exp-co { color: rgba(255,255,255,.7); font-size: 15px; margin-top: 10px; font-weight: 500; }
+        .exp-desc { color: rgba(255,255,255,.78); font-size: 15px; margin-top: 18px; max-width: 46ch; }
+        .exp-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; padding: 11px 18px; border-radius: 999px; background: var(--accent); color: var(--ink); font-size: 13.5px; font-weight: 600; transition: background .25s, color .25s; }
+        .exp-cta:hover { background: #fff; }
+        .exp-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
         /* =========================================================
            SKILLS
@@ -648,12 +662,16 @@
             .hero-meta .cta { display: none; }
             .hero-scroll { display: none; }
             .sec-head { grid-template-columns: 1fr; }
-            .exp-viewport { height: auto; display: block; padding-bottom: 60px; }
-            .exp-track { flex-direction: column; padding: 0 20px; transform: none !important; }
-            .exp-card { width: 100%; min-height: 0; }
-            .exp-logo { margin-top: 26px; height: 68px; min-width: 68px; }
-            .exp-title, .exp-card > div:last-child .exp-title { padding-top: 18px; }
-            .exp-end { display: none; }
+            /* phones: the accordion turns vertical */
+            .exp-gallery { flex-direction: column; height: auto; gap: 10px; padding: 0 20px 80px; }
+            .exp-card { flex: none; max-height: 78px; transition: max-height .7s var(--ease-out), background-color .5s, box-shadow .35s; }
+            .exp-card.active { max-height: 760px; }
+            .exp-rail { flex-direction: row; padding: 0 16px; gap: 14px; }
+            .exp-mark { width: 46px; height: 46px; }
+            .exp-vt { writing-mode: horizontal-tb; transform: none; margin: 0; flex: 1; min-width: 0; justify-content: space-between; gap: 10px; font-size: 10px; }
+            .exp-vt b { font-size: 24px; }
+            .exp-body { position: relative; width: auto; padding: 22px 22px 26px; gap: 30px; }
+            .exp-logo { height: 64px; min-width: 64px; }
             .fl-grid { grid-template-columns: 1fr; }
             .cert-bar { flex-direction: column; gap: 14px; }
             .cert-search { margin: 0 0 0 -8px; }
@@ -672,7 +690,8 @@
         @media (prefers-reduced-motion: reduce) {
             .fade { opacity: 1; transform: none; }
             #story .manifesto .wd { opacity: 1; }
-            .hero-scroll .bar::after, .now-box .dot, .nav-logo .q::after, .status i, .exp-top .live { animation: none !important; }
+            .hero-scroll .bar::after, .now-box .dot, .nav-logo .q::after, .status i, .exp-chip .live { animation: none !important; }
+            .exp-card, .exp-rail, .exp-body { transition: none !important; }
             .q-panel { transition: none !important; }
             .cert-modal[open] { animation: none; }
             #loader { display: none; }
@@ -798,37 +817,88 @@
     <div class="exp-head">
         <div class="sec-head" style="margin-bottom:0">
             <h2>Experience</h2>
-            <p>Roles across healthcare tech, enterprise IT and management consulting. Scroll to move along the timeline.</p>
+            <p>Roles across healthcare tech, enterprise IT and management consulting. Hover or tap a role to open it.</p>
         </div>
     </div>
-    <div class="exp-viewport">
-        <div class="exp-track" id="exp-track">
-            <article class="exp-card">
-                <div class="exp-top"><span class="idx">01</span><span class="label"><span class="live"></span>Current</span></div>
-                <div><span class="exp-logo wide"><img src="media/logos/ibm.svg" alt="IBM logo" loading="lazy"></span><h3 class="exp-title">Master Student, IBM TLS Sales</h3><div class="exp-co"><a href="https://www.ibm.com/de-de" target="_blank" rel="noopener">IBM Deutschland</a> &middot; Hamburg</div><p class="exp-desc">Dual-study programme combining master-level coursework with hands-on work in IBM Technology Lifecycle Services sales. IBM Quantum Associate Ambassador.</p></div>
+    <div class="exp-gallery fade" id="exp-gallery">
+            <article class="exp-card active" tabindex="0" aria-label="Master Student, IBM TLS Sales, IBM Deutschland">
+                <div class="exp-rail" aria-hidden="true"><span class="idx">01</span><span class="exp-mark"><img src="media/logos/ibm.svg" alt="" loading="lazy"></span><span class="exp-vt"><b>IBM</b>Current</span></div>
+                <div class="exp-body">
+                    <div class="exp-top"><span class="idx">01</span><span class="exp-logo wide"><img src="media/logos/ibm.svg" alt="IBM logo" loading="lazy"></span></div>
+                    <div class="exp-text">
+                        <span class="exp-chip"><span class="live"></span>Current</span>
+                        <h3 class="exp-title">Master Student, IBM TLS Sales</h3>
+                        <div class="exp-co">IBM Deutschland &middot; Hamburg</div>
+                        <p class="exp-desc">Dual-study programme combining master-level coursework with hands-on work in IBM Technology Lifecycle Services sales. IBM Quantum Associate Ambassador.</p>
+                        <a class="exp-cta" href="https://www.ibm.com/de-de" target="_blank" rel="noopener">Visit IBM &nearr;</a>
+                    </div>
+                </div>
             </article>
-            <article class="exp-card">
-                <div class="exp-top"><span class="idx">02</span><span class="label">Oct 2024 &ndash; Mar 2025</span></div>
-                <div><span class="exp-logo"><img src="media/logos/zelos.png" alt="ZELOS logo" loading="lazy"></span><h3 class="exp-title">Associate</h3><div class="exp-co"><a href="https://www.zelos.consulting" target="_blank" rel="noopener">ZELOS Management Consultants</a> &middot; Hamburg</div><p class="exp-desc">Simplified over 8M lines of client data using VBA. Instructed IT clients on Excel and VBA analytics. Created potential-client analyses for ZELOS.</p></div>
+            <article class="exp-card" tabindex="0" aria-label="Associate, ZELOS Management Consultants">
+                <div class="exp-rail" aria-hidden="true"><span class="idx">02</span><span class="exp-mark"><img src="media/logos/zelos.png" alt="" loading="lazy"></span><span class="exp-vt"><b>ZELOS</b>Oct 2024 &ndash; Mar 2025</span></div>
+                <div class="exp-body">
+                    <div class="exp-top"><span class="idx">02</span><span class="exp-logo"><img src="media/logos/zelos.png" alt="ZELOS logo" loading="lazy"></span></div>
+                    <div class="exp-text">
+                        <span class="exp-chip">Oct 2024 &ndash; Mar 2025</span>
+                        <h3 class="exp-title">Associate</h3>
+                        <div class="exp-co">ZELOS Management Consultants &middot; Hamburg</div>
+                        <p class="exp-desc">Simplified over 8M lines of client data using VBA. Instructed IT clients on Excel and VBA analytics. Created potential-client analyses for ZELOS.</p>
+                        <a class="exp-cta" href="https://www.zelos.consulting" target="_blank" rel="noopener">Visit ZELOS &nearr;</a>
+                    </div>
+                </div>
             </article>
-            <article class="exp-card">
-                <div class="exp-top"><span class="idx">03</span><span class="label">May 2023 &ndash; Oct 2024</span></div>
-                <div><span class="exp-logo"><img src="media/logos/orthopy.png" alt="Orthopy logo" loading="lazy"></span><h3 class="exp-title">Junior RA / QM Associate</h3><div class="exp-co"><a href="https://orthopy.de" target="_blank" rel="noopener">Orthopy Health GmbH</a> &middot; Hamburg</div><p class="exp-desc">Strategic regulatory guidance for global markets. Audits, CAPA implementation, QMS changes, and key regulatory contact.</p></div>
+            <article class="exp-card" tabindex="0" aria-label="Junior RA / QM Associate, Orthopy Health GmbH">
+                <div class="exp-rail" aria-hidden="true"><span class="idx">03</span><span class="exp-mark"><img src="media/logos/orthopy.png" alt="" loading="lazy"></span><span class="exp-vt"><b>Orthopy</b>May 2023 &ndash; Oct 2024</span></div>
+                <div class="exp-body">
+                    <div class="exp-top"><span class="idx">03</span><span class="exp-logo"><img src="media/logos/orthopy.png" alt="Orthopy logo" loading="lazy"></span></div>
+                    <div class="exp-text">
+                        <span class="exp-chip">May 2023 &ndash; Oct 2024</span>
+                        <h3 class="exp-title">Junior RA / QM Associate</h3>
+                        <div class="exp-co">Orthopy Health GmbH &middot; Hamburg</div>
+                        <p class="exp-desc">Strategic regulatory guidance for global markets. Audits, CAPA implementation, QMS changes, and key regulatory contact.</p>
+                        <a class="exp-cta" href="https://orthopy.de" target="_blank" rel="noopener">Visit Orthopy &nearr;</a>
+                    </div>
+                </div>
             </article>
-            <article class="exp-card">
-                <div class="exp-top"><span class="idx">04</span><span class="label">Apr 2022 &ndash; Dec 2022</span></div>
-                <div><span class="exp-logo"><img src="media/logos/alio.png" alt="Alio logo" loading="lazy"></span><h3 class="exp-title">Patient Coach</h3><div class="exp-co"><a href="https://www.aliohealth.com" target="_blank" rel="noopener">Alio Health Services</a> &middot; Canada</div><p class="exp-desc">Coached patients during enrollment and PSVT episodes in clinical study trials.</p></div>
+            <article class="exp-card" tabindex="0" aria-label="Patient Coach, Alio Health Services">
+                <div class="exp-rail" aria-hidden="true"><span class="idx">04</span><span class="exp-mark"><img src="media/logos/alio.png" alt="" loading="lazy"></span><span class="exp-vt"><b>Alio</b>Apr 2022 &ndash; Dec 2022</span></div>
+                <div class="exp-body">
+                    <div class="exp-top"><span class="idx">04</span><span class="exp-logo"><img src="media/logos/alio.png" alt="Alio logo" loading="lazy"></span></div>
+                    <div class="exp-text">
+                        <span class="exp-chip">Apr 2022 &ndash; Dec 2022</span>
+                        <h3 class="exp-title">Patient Coach</h3>
+                        <div class="exp-co">Alio Health Services &middot; Canada</div>
+                        <p class="exp-desc">Coached patients during enrollment and PSVT episodes in clinical study trials.</p>
+                        <a class="exp-cta" href="https://www.aliohealth.com" target="_blank" rel="noopener">Visit Alio &nearr;</a>
+                    </div>
+                </div>
             </article>
-            <article class="exp-card">
-                <div class="exp-top"><span class="idx">05</span><span class="label">Nov 2021 &ndash; Oct 2022</span></div>
-                <div><span class="exp-logo"><img src="media/logos/philips.png" alt="Philips logo" loading="lazy"></span><h3 class="exp-title">Student Worker, Logistics</h3><div class="exp-co"><a href="https://www.philips.de" target="_blank" rel="noopener">Philips GmbH Market DACH</a> &middot; Hamburg</div><p class="exp-desc">Managed tasks for supply-chain support workers and coordinated with suppliers for timely delivery resolution.</p></div>
+            <article class="exp-card" tabindex="0" aria-label="Student Worker, Logistics, Philips GmbH Market DACH">
+                <div class="exp-rail" aria-hidden="true"><span class="idx">05</span><span class="exp-mark"><img src="media/logos/philips.png" alt="" loading="lazy"></span><span class="exp-vt"><b>Philips</b>Nov 2021 &ndash; Oct 2022</span></div>
+                <div class="exp-body">
+                    <div class="exp-top"><span class="idx">05</span><span class="exp-logo"><img src="media/logos/philips.png" alt="Philips logo" loading="lazy"></span></div>
+                    <div class="exp-text">
+                        <span class="exp-chip">Nov 2021 &ndash; Oct 2022</span>
+                        <h3 class="exp-title">Student Worker, Logistics</h3>
+                        <div class="exp-co">Philips GmbH Market DACH &middot; Hamburg</div>
+                        <p class="exp-desc">Managed tasks for supply-chain support workers and coordinated with suppliers for timely delivery resolution.</p>
+                        <a class="exp-cta" href="https://www.philips.de" target="_blank" rel="noopener">Visit Philips &nearr;</a>
+                    </div>
+                </div>
             </article>
-            <article class="exp-card">
-                <div class="exp-top"><span class="idx">06</span><span class="label">Aug 2021 &ndash; Sep 2021</span></div>
-                <div><span class="exp-logo"><img src="media/logos/vci.png" alt="VCI logo" loading="lazy"></span><h3 class="exp-title">Internship, Policy &amp; Research</h3><div class="exp-co"><a href="https://www.vci.de/hessen/startseite.jsp" target="_blank" rel="noopener">VCI Hessen</a> &middot; Frankfurt</div><p class="exp-desc">Assisted the Director in meeting preparation and contributed research findings to published articles.</p></div>
+            <article class="exp-card" tabindex="0" aria-label="Internship, Policy &amp; Research, VCI Hessen">
+                <div class="exp-rail" aria-hidden="true"><span class="idx">06</span><span class="exp-mark"><img src="media/logos/vci.png" alt="" loading="lazy"></span><span class="exp-vt"><b>VCI</b>Aug 2021 &ndash; Sep 2021</span></div>
+                <div class="exp-body">
+                    <div class="exp-top"><span class="idx">06</span><span class="exp-logo"><img src="media/logos/vci.png" alt="VCI logo" loading="lazy"></span></div>
+                    <div class="exp-text">
+                        <span class="exp-chip">Aug 2021 &ndash; Sep 2021</span>
+                        <h3 class="exp-title">Internship, Policy &amp; Research</h3>
+                        <div class="exp-co">VCI Hessen &middot; Frankfurt</div>
+                        <p class="exp-desc">Assisted the Director in meeting preparation and contributed research findings to published articles.</p>
+                        <a class="exp-cta" href="https://www.vci.de/hessen/startseite.jsp" target="_blank" rel="noopener">Visit VCI &nearr;</a>
+                    </div>
+                </div>
             </article>
-            <div class="exp-end"></div>
-        </div>
     </div>
 </section>
 
@@ -1189,14 +1259,9 @@ if (!reduced) {
 })();
 
 // =========================================================
-// EXPERIENCE: pinned horizontal scroll (desktop only)
+// QUANTUM: slow parallax on the background (desktop only)
 // =========================================================
 if (!reduced) {
-    gsap.matchMedia().add('(min-width: 769px)', () => {
-        const track = document.getElementById('exp-track');
-        const dist = () => track.scrollWidth - window.innerWidth;
-        gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#experience .exp-viewport', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 1 } });
-    });
     gsap.matchMedia().add('(min-width: 769px)', () => {
         gsap.fromTo('#quantum .media', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '#quantum', start: 'top bottom', end: 'bottom top', scrub: true } });
     });
@@ -1355,6 +1420,33 @@ if (!reduced) {
             select(n); n.focus();
         });
     });
+})();
+
+// =========================================================
+// EXPERIENCE: elastic accordion
+// =========================================================
+(() => {
+    const cards = [...document.querySelectorAll('#exp-gallery .exp-card')];
+    const hover = window.matchMedia('(hover: hover) and (min-width: 769px)');
+    const open = c => cards.forEach(k => {
+        const on = k === c;
+        k.classList.toggle('active', on);
+        k.setAttribute('aria-expanded', on);
+        k.querySelector('.exp-body').inert = !on;
+    });
+    cards.forEach((c, i) => {
+        c.addEventListener('mouseenter', () => { if (hover.matches) open(c); });
+        c.addEventListener('click', () => open(c));
+        c.addEventListener('focus', () => open(c));
+        c.addEventListener('keydown', e => {
+            if (e.target !== c) return;
+            const step = /Right|Down/.test(e.key) ? 1 : /Left|Up/.test(e.key) ? -1 : 0;
+            if (!step) return;
+            e.preventDefault();
+            cards[(i + step + cards.length) % cards.length].focus();
+        });
+    });
+    open(cards.find(c => c.classList.contains('active')) || cards[0]);
 })();
 
 // =========================================================
