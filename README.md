@@ -30,13 +30,12 @@ In order from top to bottom:
 
 1. **Intro screen.** A black screen with a light-blue counter from 00 to 100 and the name. It slides up, then the hero animates in letter by letter.
 2. **Hero.** "NICOLAS" sits behind the cut-out portrait and "PETERS SAA" sits in front. An animated Bloch-sphere qubit is drawn on a canvas behind everything and follows the mouse slightly. The hero is sticky: on scroll the name lines drift apart, the photo shrinks, and the rest of the page slides up over it.
-3. **Ticker strip.** A light-blue marquee with qubit-ring separators.
-4. **About.** The text reveals word by word as you scroll, next to the portrait. Four stats count up.
-5. **IBM Quantum.** A full-screen section over an animated qubit-lattice canvas, or over a video if `media/video/quantum-chip.mp4` exists. The three pills are tabs: clicking one swaps the headline, text and Credly link above them.
-6. **Experience.** Pinned horizontal scroll on desktop, stacked cards on mobile.
-7. **Certifications** stream past in one curved, endless row: tiles bend toward the viewer at the edges, sit flat in the middle and fade out at the sides. The row pauses on hover and can be dragged, swiped or scrolled sideways with a trackpad. Clicking a certificate opens a detail view with its group, issuer, how it can be verified, and a link to the Credly or Udemy record, or to the PDF or image when there is none. The arrows in the detail view step through the certificates. A small magnifier above the row opens a search field that filters by title, issuer or group. Enter opens the first match and Esc clears the search.
-8. **Skills, Freelance, Currently building.** Each section header rule ends in a tiny circuit glyph: an H gate, a qubit and a measurement.
-9. **Contact** and footer.
+3. **About.** The text reveals word by word as you scroll, next to the portrait. Four stats count up.
+4. **IBM Quantum.** A full-screen section over an animated qubit-lattice canvas, or over a video if `media/video/quantum-chip.mp4` exists. The three pills are tabs: clicking one swaps the headline, text and Credly link above them.
+5. **Experience.** Pinned horizontal scroll on desktop, stacked cards on mobile.
+6. **Certifications** stream past in one curved, endless row: tiles bend toward the viewer at the edges, sit flat in the middle and fade out at the sides. The row pauses on hover and can be dragged, swiped or scrolled sideways with a trackpad. Clicking a certificate opens a detail view with its group, issuer, how it can be verified, and a link to the Credly or Udemy record, or to the PDF or image when there is none. The arrows in the detail view step through the certificates. A small magnifier above the row opens a search field that filters by title, issuer or group. Enter opens the first match and Esc clears the search.
+7. **Skills, Freelance, Currently building.** Each section header rule ends in a tiny circuit glyph: an H gate, a qubit and a measurement.
+8. **Contact** and footer.
 
 Small quantum details: ket-style section labels such as `|01⟩`, a spinning orbit around the nav logo dot, "In progress" dots that flicker between hollow and filled, and a favicon with particles orbiting a qubit. The favicon is animated by JS in Chrome, Edge and Firefox. Other browsers show the static SVG.
 
@@ -53,7 +52,6 @@ All content lives in `index.html`. Search for these to find each part:
 | Hero name lines | `id="name-back"` and `id="name-front"` |
 | Hero intro text | `class="hero-meta"` |
 | "Now" box, top right of the hero | `class="now-box"` |
-| Ticker words | `id="marquee-track"` |
 | About text | `id="manifesto"` |
 | Stats | `class="stats"` |
 | IBM Quantum section | `<!-- ============ QUANTUM FEATURE` |
