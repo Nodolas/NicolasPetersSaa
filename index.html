@@ -421,7 +421,20 @@
            ========================================================= */
         #quantum { height: 100vh; min-height: 620px; overflow: hidden; background: var(--bg-2); }
         #quantum .media { position: absolute; inset: 0; }
-        #quantum .media canvas, #quantum .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        /* generated lattice: nodes power up on scroll, light up near the cursor, lit neighbours "entangle" */
+        .q-lattice { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .qe { stroke: rgba(15,15,16,.12); stroke-width: 1; opacity: 0; transition: opacity .6s ease calc(var(--d) * 1ms), stroke .35s; }
+        .qe.ent { stroke: var(--accent-deep); stroke-width: 1.6; stroke-dasharray: 6 5; animation: ent-flow .9s linear infinite; }
+        @keyframes ent-flow { to { stroke-dashoffset: -11; } }
+        .qn { opacity: 0; transition: opacity .6s ease calc(var(--d) * 1ms); }
+        .q-lattice.on .qe, .q-lattice.on .qn { opacity: 1; }
+        .qn .dot { fill: rgba(15,15,16,.28); transform-origin: center; transform-box: fill-box; transition: fill .3s, transform .35s var(--ease-out); }
+        .qn.q .dot { fill: var(--accent-deep); }
+        .qn.lit .dot { fill: var(--accent-deep); transform: scale(1.9); }
+        .ring { fill: none; stroke: var(--accent-deep); stroke-width: 1.2; animation: ring-pulse 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+        @keyframes ring-pulse { 0%,100% { opacity: .3; transform: scale(1); } 50% { opacity: .9; transform: scale(1.3); } }
+        #quantum .media.has-video .q-lattice { display: none; }
+        #quantum .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
         #quantum .media video { opacity: 0; transition: opacity .8s; }
         #quantum .media.has-video video { opacity: 1; }
         #quantum .media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(245,245,242,.95) 0%, rgba(245,245,242,.8) 40%, rgba(245,245,242,0) 75%); }
@@ -705,6 +718,8 @@
             .hero-scroll .bar::after, .now-box .dot, .nav-logo .q::after, .status i, .exp-chip .live { animation: none !important; }
             .exp-card, .exp-rail, .exp-body { transition: none !important; }
             .q-panel { transition: none !important; }
+            .ring, .qe.ent { animation: none; }
+            .qe, .qn { transition-delay: 0s !important; }
             .cert-modal[open] { animation: none; }
             #loader { display: none; }
         }
@@ -801,7 +816,7 @@
 <!-- ============ QUANTUM FEATURE ============ -->
 <section id="quantum">
     <div class="media" id="quantum-media">
-        <canvas id="lattice-canvas"></canvas>
+        <svg class="q-lattice" id="q-lattice" aria-hidden="true"></svg>
         <!-- VIDEO SLOT 2: media/video/quantum-chip.mp4 (+ .webm). Shown automatically when the file exists. -->
         <video id="quantum-video" muted loop playsinline autoplay preload="metadata">
             <source src="media/video/quantum-chip.webm" type="video/webm">
@@ -1354,35 +1369,61 @@ if (!reduced) {
 })();
 
 // =========================================================
-// QUANTUM SECTION: heavy-hex lattice placeholder (video slot 2)
+// QUANTUM SECTION: generated qubit lattice (hidden when the video slot has a file)
 // =========================================================
 (function () {
-    const cv = document.getElementById('lattice-canvas'), ctx = cv.getContext('2d');
-    let W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), t = 0;
-    const resize = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    resize(); window.addEventListener('resize', resize);
-    function draw() {
-        requestAnimationFrame(draw);
-        if (document.getElementById('quantum-media').classList.contains('has-video') || !W) return;
-        t += 0.008;
-        ctx.clearRect(0, 0, W, H);
-        ctx.fillStyle = '#f5f5f2'; ctx.fillRect(0, 0, W, H);
+    const svg = document.getElementById('q-lattice'), section = document.getElementById('quantum');
+    const NS = 'http://www.w3.org/2000/svg', RADIUS = 170;
+    let nodes = [], edges = [], W = 0, H = 0;
+    const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+    function build() {
+        W = svg.clientWidth; H = svg.clientHeight;
+        if (!W || !H) return;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.replaceChildren();
         const step = Math.max(64, Math.min(W, H) / 9), ox = (W % step) / 2, oy = (H % step) / 2;
-        for (let y = oy; y <= H; y += step) {
-            for (let x = ox; x <= W; x += step) {
-                const i = Math.round((x - ox) / step), j = Math.round((y - oy) / step);
-                const ph = Math.sin(t + i * 0.7 + j * 0.9);
-                ctx.strokeStyle = 'rgba(15,15,16,0.10)'; ctx.lineWidth = 1;
-                if (x + step <= W) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + step, y); ctx.stroke(); }
-                if (y + step <= H && (i + j) % 2 === 0) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + step); ctx.stroke(); }
-                const r = 4 + 2.5 * ph;
-                ctx.fillStyle = (i + j) % 3 === 0 ? `rgba(26,143,227,${0.35 + 0.45 * ph})` : `rgba(15,15,16,${0.12 + 0.25 * ph})`;
-                ctx.beginPath(); ctx.arc(x, y, Math.max(r, 1.5), 0, Math.PI * 2); ctx.fill();
-                if (ph > 0.85) { ctx.strokeStyle = 'rgba(26,143,227,0.5)'; ctx.beginPath(); ctx.arc(x, y, r + 8, 0, Math.PI * 2); ctx.stroke(); }
-            }
+        const cols = Math.floor((W - ox) / step) + 1, rows = Math.floor((H - oy) / step) + 1;
+        const delay = (i, j) => Math.round((i + j) * 45);   // diagonal power-up wave
+        nodes = []; edges = [];
+        const gE = el('g', {}), gN = el('g', {});
+        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+            const x = ox + i * step, y = oy + j * step, qubit = (i + j) % 3 === 0;
+            const g = el('g', { class: 'qn' + (qubit ? ' q' : ''), style: `--d:${delay(i, j)}` });
+            if (qubit) g.appendChild(el('circle', { class: 'ring', cx: x, cy: y, r: 11, style: `animation-delay:${-((i * 7 + j * 3) % 10) * .3}s` }));
+            g.appendChild(el('circle', { class: 'dot', cx: x, cy: y, r: 3.5 }));
+            gN.appendChild(g);
+            nodes.push({ x, y, g, lit: false });
         }
+        const at = (i, j) => nodes[j * cols + i];
+        const link = (a, b, d) => { const l = el('line', { class: 'qe', x1: a.x, y1: a.y, x2: b.x, y2: b.y, style: `--d:${d}` }); gE.appendChild(l); edges.push({ a, b, l }); };
+        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+            if (i + 1 < cols) link(at(i, j), at(i + 1, j), delay(i, j));
+            if (j + 1 < rows && (i + j) % 2 === 0) link(at(i, j), at(i, j + 1), delay(i, j));   // brick pattern, like a heavy-hex chip
+        }
+        svg.append(gE, gN);
     }
-    draw();
+
+    // light up nodes near the pointer; edges whose two ends are both lit entangle
+    let px = null, py = null, queued = false;
+    function update() {
+        queued = false;
+        const r = svg.getBoundingClientRect();
+        const mx = px === null ? -1e4 : (px - r.left) * W / r.width, my = py === null ? -1e4 : (py - r.top) * H / r.height;
+        nodes.forEach(n => { const lit = Math.hypot(n.x - mx, n.y - my) < RADIUS; if (lit !== n.lit) { n.lit = lit; n.g.classList.toggle('lit', lit); } });
+        edges.forEach(e => e.l.classList.toggle('ent', e.a.lit && e.b.lit));
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    section.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; queue(); });
+    section.addEventListener('pointerleave', () => { px = py = null; queue(); });
+
+    // power up once the section scrolls into view
+    new IntersectionObserver((entries, io) => {
+        if (entries[0].isIntersecting) { svg.classList.add('on'); io.disconnect(); }
+    }, { threshold: 0.25 }).observe(section);
+
+    build();
+    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); update(); }, 150); });
 })();
 
 // =========================================================
