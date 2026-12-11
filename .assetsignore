@@ -1,0 +1,18 @@
+# Files in the repo that must not be published on the website (Cloudflare Workers static assets).
+.git
+.claude
+.gitignore
+.gitattributes
+.assetsignore
+wrangler.jsonc
+node_modules
+.wrangler
+README.md
+HOW_TO_START.md
+package.json
+package-lock.json
+start.bat
+main.html
+media/video/README.md
+**/__MACOSX
+**/.DS_Store
