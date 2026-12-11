@@ -1,6 +1,6 @@
 # How to Start the Website
 
-Live site: https://nodolas.github.io/NicolasPetersSaa/
+Live site: https://nicolaspeterssaa.morningbreworkers.workers.dev/
 
 ## First-time setup (only needed once)
 ```

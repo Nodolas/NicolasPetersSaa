@@ -1,6 +1,6 @@
 # Personal Portfolio — Nicolas Peters Saa
 
-**Live:** https://nodolas.github.io/NicolasPetersSaa/
+**Live:** https://nicolaspeterssaa.morningbreworkers.workers.dev/
 
 A single-file, scroll-driven portfolio with a dark, quantum-inspired look. Graphite black with white text and one light-blue accent (`#9ad8ff`), IBM Plex Sans Condensed headlines, and IBM Plex Sans body text. Smooth scrolling comes from Lenis and GSAP ScrollTrigger, loaded from a CDN. There is no build step.
 
@@ -97,13 +97,18 @@ npm install     # first time only
 npm start       # opens http://127.0.0.1:8080 with live reload
 ```
 
-`start.bat` does the same with a double-click. Opening `index.html` directly also works, but the fonts and animation libraries need an internet connection because they load from a CDN.
+`start.bat` does the same with a double-click. Opening `index.html` directly also works. Fonts and animation libraries are self-hosted in `vendor/`, so no CDN is needed.
 
 ---
 
 ## Publishing
 
-The site is served by **GitHub Pages from the `main` branch, root folder**. Every push or merge to `main` updates https://nodolas.github.io/NicolasPetersSaa/ within about a minute. Hard-refresh with Ctrl+F5 to see it.
+The site is served by **Cloudflare Workers (static assets)**, built from the `main` branch. Every push or merge to `main` redeploys https://nicolaspeterssaa.morningbreworkers.workers.dev/ within about a minute. Hard-refresh with Ctrl+F5 to see it.
+
+- `wrangler.jsonc` tells Cloudflare to serve the repo root as a static site.
+- `.assetsignore` lists repo files that must not be published (`.git`, README, config). Add new private files there.
+- Visitor stats: Cloudflare dashboard → Analytics & Logs → Web Analytics. The snippet sits before `</body>` in every HTML page.
+- `impressum.html` and `datenschutz.html` are the German legal pages; keep `datenschutz.html` in step with any new third-party service.
 
 Recommended workflow:
 
