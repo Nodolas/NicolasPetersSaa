@@ -75,5 +75,5 @@ Certificate documents (hosted on this site):
 - M.Sc. Innovation Management, HSBA Hamburg School of Business Administration, 2024 - now (in progress).
 
 ## Site
-- Full portfolio: https://nodolas.github.io/NicolasPetersSaa/
-- Sitemap: https://nodolas.github.io/NicolasPetersSaa/sitemap.xml
+- Full portfolio: https://nicolaspeterssaa.morningbreworkers.workers.dev/
+- Sitemap: https://nicolaspeterssaa.morningbreworkers.workers.dev/sitemap.xml
