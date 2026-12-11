@@ -1,0 +1,29 @@
+/* Shared styling for impressum.html and datenschutz.html, matching the main site's dark theme. */
+:root {
+    --bg: #121214;
+    --ink: #f1f1f3;
+    --ink-2: #d4d4da;
+    --ink-3: #9e9ea8;
+    --line: #2c2c31;
+    --accent: #9ad8ff;
+    --display: 'IBM Plex Sans Condensed', 'IBM Plex Sans', 'Arial Narrow', sans-serif;
+    --font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink-2); font-family: var(--font); font-weight: 300; font-size: 16px; line-height: 1.65; }
+main { max-width: 760px; margin: 0 auto; padding: clamp(40px, 8vw, 96px) 24px 80px; }
+.back { display: inline-block; margin-bottom: 40px; color: var(--ink-3); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.back:hover { color: var(--accent); }
+h1 { font-family: var(--display); font-weight: 500; font-size: clamp(36px, 6vw, 56px); line-height: 1.05; color: var(--ink); margin: 0 0 8px; }
+.sub { color: var(--ink-3); margin: 0 0 48px; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 22px; color: var(--ink); margin: 44px 0 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+h3 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 24px 0 6px; }
+p, li { margin: 0 0 12px; }
+ul { padding-left: 20px; }
+address { font-style: normal; }
+a { color: var(--accent); }
+strong { color: var(--ink); font-weight: 500; }
+footer { max-width: 760px; margin: 0 auto; padding: 0 24px 48px; color: var(--ink-3); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { color: inherit; text-decoration: none; }
+footer a:hover { color: var(--accent); }

@@ -281,9 +281,7 @@
     <link rel="icon" type="image/svg+xml" href="media/favicon.svg">
     <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <link href="vendor/fonts/fonts.css" rel="stylesheet">
     <link rel="preload" as="image" href="media/picturesofme/headshot-cut.webp">
 
     <style>
@@ -631,6 +629,9 @@
         .btn.primary:hover { background: #fff; border-color: #fff; }
         .contact-meta { color: rgba(255,255,255,.55); font-size: 14px; }
         footer { background: var(--dark); color: rgba(255,255,255,.45); padding: 26px var(--gutter); border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: space-between; gap: 20px; font-size: 11.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+        footer .legal-links { display: flex; gap: 20px; }
+        footer .legal-links a { color: inherit; text-decoration: none; transition: color .2s var(--ease); }
+        footer .legal-links a:hover, footer .legal-links a:focus-visible { color: var(--accent); }
 
 
 
@@ -1138,6 +1139,7 @@
 </section>
 <footer>
     <span>&copy; 2026 Nicolas Peters Saa</span>
+    <span class="legal-links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
     <span>Built with curiosity &middot; |0&rang; + |1&rang;</span>
 </footer>
 
@@ -1160,9 +1162,9 @@
     </div>
 </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script>
 // =========================================================
 // SETUP: Lenis smooth scroll + GSAP ScrollTrigger
@@ -1745,7 +1747,7 @@ window.addEventListener('load', () => ScrollTrigger.refresh());
 // =========================================================
 // LIQUID-METAL EDGES: one shared WebGL shader (Paper Shaders), copied into a 2px ring on every button
 // =========================================================
-import { ShaderMount, liquidMetalFragmentShader } from 'https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.82/+esm';
+import { ShaderMount, liquidMetalFragmentShader } from './vendor/paper-shaders.mjs';
 
 const LM_BUTTONS = '.nav-cta, .hero-meta .cta, .pill, .btn, .exp-cta, .deck-nav button, .lightbox-close, .cs-toggle, .cm-close, .cm-link, .cm-nav button';
 const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
