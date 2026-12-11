@@ -5,5 +5,7 @@
 	"compatibility_date": "2026-12-11",
 	"assets": {
 		"directory": "./"
-	}
+	},
+	// Needed by "npx wrangler preview", which Cloudflare runs for pull-request preview builds.
+	"previews": {}
 }
