@@ -1,0 +1,9 @@
+// Cloudflare Workers config: serves this folder as a static site, no Worker script.
+// "name" must match the project name in the Cloudflare dashboard.
+{
+	"name": "nicolaspeterssaa",
+	"compatibility_date": "2026-12-11",
+	"assets": {
+		"directory": "./"
+	}
+}
